@@ -1,6 +1,16 @@
 import { User, Mail, Droplet, MapPin, Camera } from 'lucide-react';
 
-const ProfileFormFields = ({ user, profileData, isEditing }) => {
+const ProfileFormFields = ({
+    user,
+    profileData,
+    isEditing,
+    district,
+    setDistrict,
+    upazila,
+    setUpazila,
+    districts = [],
+    filteredUpazilas = []
+}) => {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 md:gap-6 w-full min-w-0">
             {/* Name Field */}
@@ -69,15 +79,25 @@ const ProfileFormFields = ({ user, profileData, isEditing }) => {
                         <MapPin size={13} className="text-red-500" /> District
                     </span>
                 </label>
-                <input
-                    defaultValue={profileData?.district}
+                <select
                     name="district"
-                    type="text"
-                    placeholder="Enter your district"
-                    className={`input input-bordered w-full min-w-0 h-10 sm:h-12 text-xs sm:text-sm md:text-base px-3 sm:px-4 rounded-lg bg-base-100 text-base-content border-base-300 ${isEditing ? 'focus:ring-2 focus:ring-red-500 focus:border-transparent' : 'bg-base-300 cursor-not-allowed'}`}
+                    value={district}
+                    onChange={(e) => {
+                        setDistrict(e.target.value);
+                        setUpazila('');
+                    }}
+                    className={`select select-bordered w-full min-w-0 h-10 sm:h-12 text-xs sm:text-sm md:text-base px-3 sm:px-4 rounded-lg bg-base-100 text-base-content border-base-300 ${isEditing ? 'focus:ring-2 focus:ring-red-500 focus:border-transparent' : 'bg-base-300 cursor-not-allowed'}`}
                     disabled={!isEditing}
                     required
-                />
+                >
+                    <option value="">Select District</option>
+                    {district && !districts.some(d => d.name === district) && (
+                        <option value={district}>{district}</option>
+                    )}
+                    {districts.map(d => (
+                        <option key={d.id} value={d.name}>{d.name}</option>
+                    ))}
+                </select>
             </div>
 
             {/* Upazila Field */}
@@ -87,15 +107,22 @@ const ProfileFormFields = ({ user, profileData, isEditing }) => {
                         <MapPin size={13} className="text-red-500" /> Upazila
                     </span>
                 </label>
-                <input
-                    defaultValue={profileData?.upazila}
+                <select
                     name="upazila"
-                    type="text"
-                    placeholder="Enter your upazila"
-                    className={`input input-bordered w-full min-w-0 h-10 sm:h-12 text-xs sm:text-sm md:text-base px-3 sm:px-4 rounded-lg bg-base-100 text-base-content border-base-300 ${isEditing ? 'focus:ring-2 focus:ring-red-500 focus:border-transparent' : 'bg-base-300 cursor-not-allowed'}`}
-                    disabled={!isEditing}
+                    value={upazila}
+                    onChange={(e) => setUpazila(e.target.value)}
+                    className={`select select-bordered w-full min-w-0 h-10 sm:h-12 text-xs sm:text-sm md:text-base px-3 sm:px-4 rounded-lg bg-base-100 text-base-content border-base-300 ${isEditing ? 'focus:ring-2 focus:ring-red-500 focus:border-transparent' : 'bg-base-300 cursor-not-allowed'}`}
+                    disabled={!isEditing || !district}
                     required
-                />
+                >
+                    <option value="">{district ? 'Select Upazila' : 'Select district first'}</option>
+                    {upazila && !filteredUpazilas.some(u => u.name === upazila) && (
+                        <option value={upazila}>{upazila}</option>
+                    )}
+                    {filteredUpazilas.map(u => (
+                        <option key={u.id} value={u.name}>{u.name}</option>
+                    ))}
+                </select>
             </div>
 
             {/* Photo Upload Field */}

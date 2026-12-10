@@ -3,10 +3,15 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 import Aside from '../Components/Aside/Aside';
 import DemoUserBadge from '../Components/DemoUserBadge/DemoUserBadge';
 import { AuthContext } from '../Provider/AuthProvider';
+import { getPageTitle } from '../Routes/pageTitles';
 
 const DashboardLayout = () => {
     const { role } = useContext(AuthContext);
     const location = useLocation();
+
+    useEffect(() => {
+        document.title = getPageTitle(location.pathname);
+    }, [location.pathname]);
 
     // Remember the user's theme when the dashboard opens
     useEffect(() => {

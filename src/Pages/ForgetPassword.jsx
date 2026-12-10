@@ -36,7 +36,7 @@ const ForgetPassword = () => {
 
     return (
         <div className="min-h-screen bg-base-100 flex items-center justify-center px-4 lg:px-30 py-10">
-            <title>Forget Password</title>
+            <title>Reset Password | Hemovia</title>
             <div className="w-full max-w-lg">
                 <div className="text-center mb-8">
                     <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-100 dark:bg-red-950/40 text-red-600 flex items-center justify-center text-2xl shadow-sm">

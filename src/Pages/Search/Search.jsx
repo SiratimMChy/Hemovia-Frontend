@@ -8,7 +8,8 @@ import {
     FaClock,
     FaCheckCircle,
     FaExclamationCircle,
-    FaTimesCircle
+    FaTimesCircle,
+    FaSearch
 } from 'react-icons/fa';
 import SearchForm from './SearchForm';
 import SearchResults from './SearchResults';
@@ -107,11 +108,17 @@ const Search = () => {
         <div className="min-h-screen bg-base-100 py-12">
             <div className="container mx-auto px-4 max-w-7xl">
                 {/* Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4 tracking-tight">
-                        Search Blood Donors
+                <div className="text-center mb-10 sm:mb-12">
+                    <div className="inline-flex items-center gap-2 bg-base-200 border-2 border-red-100 dark:border-red-900/50 px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                        <FaSearch className="text-red-600 dark:text-red-400" size={12} />
+                        <span className="text-red-600 dark:text-red-400 font-bold text-xs uppercase tracking-wider">
+                            Find Donors Nearby
+                        </span>
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-base-content mb-3 tracking-tight">
+                        Search Blood <span className="bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">Donors</span>
                     </h1>
-                    <p className="text-base-content/70 text-lg max-w-2xl mx-auto">
+                    <p className="text-base-content/70 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
                         Find available donors in your area. Fill in the search criteria to get started.
                     </p>
                 </div>

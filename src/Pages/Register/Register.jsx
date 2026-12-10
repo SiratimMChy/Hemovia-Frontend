@@ -114,7 +114,7 @@ const Register = () => {
 
     return (
         <div className='min-h-screen bg-base-100 flex items-center justify-center px-4 py-10'>
-            <title>Registration</title>
+            <title>Register | Hemovia</title>
             <div className="w-full max-w-2xl">
                 {/* Header */}
                 <div className="text-center mb-8">

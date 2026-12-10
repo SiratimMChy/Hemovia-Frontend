@@ -87,10 +87,17 @@ const AddRequest = () => {
     return (
         <div className="min-h-screen flex items-stretch sm:items-center justify-center px-0 sm:px-6 py-0 sm:py-6 bg-base-100">
             <div className="w-full min-h-screen sm:min-h-0 sm:max-w-3xl bg-base-200 rounded-none sm:rounded-2xl shadow-none sm:shadow-lg p-4 sm:p-6 md:p-8 border-0 sm:border-2 border-base-300">
-                <h2 className="flex items-center justify-center gap-1 text-sm sm:text-2xl font-semibold text-red-600 dark:text-red-600 mb-6 text-center">
-                    <Droplet className="text-red-600 dark:text-red-600" size={28} />
-                    Blood Donation Request
-                </h2>
+                <div className="text-center mb-6">
+                    <div className="inline-flex items-center gap-2 bg-base-100 border-2 border-red-100 dark:border-red-900/50 px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                        <Droplet className="text-red-600 dark:text-red-400 fill-red-600" size={14} />
+                        <span className="text-red-600 dark:text-red-400 font-bold text-xs uppercase tracking-wider">
+                            Urgent Need
+                        </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-base-content tracking-tight">
+                        Blood Donation <span className="bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">Request</span>
+                    </h2>
+                </div>
 
                 <AddRequestForm
                     user={user}

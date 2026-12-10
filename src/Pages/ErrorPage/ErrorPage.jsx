@@ -8,6 +8,7 @@ const ErrorPage = () => {
 
     return (
         <div className="min-h-screen flex flex-col bg-base-100 text-base-content">
+            <title>Page Not Found | Hemovia</title>
             <Navbar />
             
             <main className="flex-1 flex flex-col items-center justify-center text-center px-4 py-16 sm:py-24">

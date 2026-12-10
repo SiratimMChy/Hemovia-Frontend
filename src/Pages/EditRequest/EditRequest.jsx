@@ -5,6 +5,7 @@ import { AuthContext } from '../../Provider/AuthProvider';
 import { useNavigate, useParams } from 'react-router';
 import axios from 'axios';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
+import { useDemoRestriction } from '../../Hooks/useDemoRestriction';
 import EditRequestForm from './EditRequestForm';
 
 const EditRequest = () => {
@@ -17,6 +18,7 @@ const EditRequest = () => {
     const [upazila, setUpazila] = useState('');
     const [requestData, setRequestData] = useState(null);
     const [userRole, setUserRole] = useState(null);
+    const { checkDemoRestriction } = useDemoRestriction();
     const axiosSecure = useAxiosSecure();
 
     // fetch user role
@@ -59,12 +61,9 @@ const EditRequest = () => {
                         text: "You are not authorized to edit this request",
                         icon: "error"
                     }).then(() => {
-                        if (isAdmin) {
-                            navigate('/dashboard/allRequest');
-                        } else {
-                            navigate('/dashboard/myRequest');
-                        }
+                        navigate('/dashboard/myRequest');
                     });
+                    return;
                 }
                 setRequestData(res.data);
                 setDistrict(res.data.recipientDistrict);
@@ -83,6 +82,9 @@ const EditRequest = () => {
     // Save updated info and go back to requests list
     const handleUpdateRequest = (e) => {
         e.preventDefault();
+        if (checkDemoRestriction()) {
+            return;
+        }
         const form = e.target;
 
         const updatedData = {

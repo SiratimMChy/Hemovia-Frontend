@@ -16,8 +16,19 @@ const Profile = () => {
     const [profileData, setProfileData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
+    const [districts, setDistricts] = useState([]);
+    const [upazilas, setUpazilas] = useState([]);
+    const [district, setDistrict] = useState('');
+    const [upazila, setUpazila] = useState('');
     const { checkDemoRestriction } = useDemoRestriction();
     const axiosSecure = useAxiosSecure();
+
+    useEffect(() => {
+        axios.get('/district.json')
+            .then(res => setDistricts(res.data.districts));
+        axios.get('/upazila.json')
+            .then(res => setUpazilas(res.data.upazilas));
+    }, []);
 
     // Fetch user profile data from database
     useEffect(() => {
@@ -25,6 +36,8 @@ const Profile = () => {
             axiosSecure.get(`/users/role/${user.email}`)
                 .then(res => {
                     setProfileData(res.data);
+                    setDistrict(res.data?.district || '');
+                    setUpazila(res.data?.upazila || '');
                     setLoading(false);
                 })
                 .catch(error => {
@@ -33,6 +46,11 @@ const Profile = () => {
                 });
         }
     }, [user?.email, axiosSecure]);
+
+    const selectedDistrictObj = districts.find(d => d.name === district);
+    const filteredUpazilas = selectedDistrictObj
+        ? upazilas.filter(u => u.district_id === selectedDistrictObj.id)
+        : [];
 
     const handleEdit = (e) => {
         if (e) {
@@ -47,6 +65,8 @@ const Profile = () => {
             e.preventDefault();
             e.stopPropagation();
         }
+        setDistrict(profileData?.district || '');
+        setUpazila(profileData?.upazila || '');
         setIsEditing(false);
     };
 
@@ -147,6 +167,12 @@ const Profile = () => {
                         user={user}
                         profileData={profileData}
                         isEditing={isEditing}
+                        district={district}
+                        setDistrict={setDistrict}
+                        upazila={upazila}
+                        setUpazila={setUpazila}
+                        districts={districts}
+                        filteredUpazilas={filteredUpazilas}
                     />
 
                     {/* Action Buttons */}

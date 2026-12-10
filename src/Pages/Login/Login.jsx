@@ -93,7 +93,7 @@ const Login = () => {
 
     return (
         <div className='min-h-screen bg-base-100 flex items-center justify-center px-4 py-10'>
-            <title>Login</title>
+            <title>Login | Hemovia</title>
             <div className="w-full max-w-lg">
                 <div className="text-center mb-8">
                     <h1 className={`${TYPOGRAPHY.heading.h1} ${SPACING.marginMd} tracking-tight`}>

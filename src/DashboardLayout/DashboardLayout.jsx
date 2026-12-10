@@ -1,9 +1,13 @@
-import { useEffect } from 'react';
-import { Outlet } from 'react-router';
+import { useContext, useEffect } from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router';
 import Aside from '../Components/Aside/Aside';
 import DemoUserBadge from '../Components/DemoUserBadge/DemoUserBadge';
+import { AuthContext } from '../Provider/AuthProvider';
 
 const DashboardLayout = () => {
+    const { role } = useContext(AuthContext);
+    const location = useLocation();
+
     // Remember the user's theme when the dashboard opens
     useEffect(() => {
         // Set initial theme from localStorage
@@ -30,6 +34,13 @@ const DashboardLayout = () => {
             window.removeEventListener('themeChange', handleThemeChange);
         };
     }, []);
+
+    if (location.pathname === '/dashboard' || location.pathname === '/dashboard/') {
+        if (role === 'admin') return <Navigate to="/dashboard/admindashboard" replace />;
+        if (role === 'volunteer') return <Navigate to="/dashboard/volunteerdashboard" replace />;
+        if (role === 'donor') return <Navigate to="/dashboard/donordashboard" replace />;
+        return <Navigate to="/" replace />;
+    }
 
     return (
         <div className='min-h-screen flex bg-base-100 relative'>

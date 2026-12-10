@@ -1,11 +1,14 @@
 import { Siren, Activity, Users, CheckCircle, Droplet, Search } from 'lucide-react';
 import { Link } from 'react-router';
 
-const LiveImpactCards = ({ livesSaved, apiStats }) => {
+const LiveImpactCards = ({ apiStats }) => {
+  const total = apiStats.totalRequests || 0;
+  const getPercent = (count) => (total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0);
+
   const metricCards = [
-    { label: 'Emergency Cases', value: Math.floor(livesSaved * 0.8), icon: Siren, gradient: 'from-red-500 to-red-600', shadow: 'shadow-red-500/20', progressWidth: '80%', hoverBorder: 'hover:border-red-300 dark:hover:border-red-900/50' },
-    { label: 'Surgeries Enabled', value: Math.floor(livesSaved * 0.6), icon: Activity, gradient: 'from-blue-500 to-blue-600', shadow: 'shadow-blue-500/20', progressWidth: '60%', hoverBorder: 'hover:border-blue-300 dark:hover:border-blue-900/50' },
-    { label: 'Families Helped', value: Math.floor(livesSaved * 1.2), icon: Users, gradient: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-500/20', progressWidth: '90%', hoverBorder: 'hover:border-emerald-300 dark:hover:border-emerald-900/50' },
+    { label: 'Emergency Cases', value: apiStats.emergencyCases || 0, icon: Siren, gradient: 'from-red-500 to-red-600', shadow: 'shadow-red-500/20', progressWidth: `${getPercent(apiStats.emergencyCases || 0)}%`, hoverBorder: 'hover:border-red-300 dark:hover:border-red-900/50' },
+    { label: 'Surgeries Enabled', value: apiStats.surgeriesEnabled || 0, icon: Activity, gradient: 'from-blue-500 to-blue-600', shadow: 'shadow-blue-500/20', progressWidth: `${getPercent(apiStats.surgeriesEnabled || 0)}%`, hoverBorder: 'hover:border-blue-300 dark:hover:border-blue-900/50' },
+    { label: 'Families Helped', value: apiStats.chronicCare || 0, icon: Users, gradient: 'from-emerald-500 to-teal-600', shadow: 'shadow-emerald-500/20', progressWidth: `${getPercent(apiStats.chronicCare || 0)}%`, hoverBorder: 'hover:border-emerald-300 dark:hover:border-emerald-900/50' },
     { label: 'Success Rate', value: `${apiStats.successRate}%`, icon: CheckCircle, gradient: 'from-purple-500 to-indigo-600', shadow: 'shadow-purple-500/20', progressWidth: `${apiStats.successRate}%`, hoverBorder: 'hover:border-purple-300 dark:hover:border-purple-900/50' }
   ];
 

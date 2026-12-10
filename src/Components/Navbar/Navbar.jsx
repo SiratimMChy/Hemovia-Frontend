@@ -67,6 +67,7 @@ const Navbar = () => {
         if (role === 'volunteer') {
             return '/dashboard/volunteerdashboard';
         }
+        return '/dashboard';
     }
     
     return (

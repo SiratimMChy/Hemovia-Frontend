@@ -78,9 +78,8 @@ const BloodCompatibilitySection = () => {
               <button
                 key={type}
                 onClick={() => setSelectedBloodType(type)}
-                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg font-bold text-sm sm:text-base transition-all flex items-center gap-1.5 ${
-                  isSelected ? 'bg-red-600 text-white shadow-md scale-105' : 'bg-base-200 hover:bg-base-300 text-base-content border border-base-300'
-                }`}
+                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg font-bold text-sm sm:text-base transition-all flex items-center gap-1.5 ${isSelected ? 'bg-red-600 text-white shadow-md scale-105' : 'bg-base-200 hover:bg-base-300 text-base-content border border-base-300'
+                  }`}
               >
                 <span>{type}</span>
                 {reqCount > 0 && (

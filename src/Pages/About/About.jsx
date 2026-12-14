@@ -44,9 +44,9 @@ const About = () => {
         setLivesSaved(estimatedDone > 0 ? estimatedDone : 0);
         setApiStats({
           totalDonors: totalDonors,
-          totalRequests: totalRequests + estimatedDone, 
+          totalRequests: totalRequests + estimatedDone,
           successRate: successRate,
-          pendingRequests: totalRequests 
+          pendingRequests: totalRequests
         });
       } catch (err) {
         console.error(err);
@@ -68,29 +68,29 @@ const About = () => {
   };
 
   const displayStats = [
-    { 
-      icon: Users, 
-      value: `${stats.totalDonors}`, 
-      label: 'Active Donors', 
-      color: 'red' 
+    {
+      icon: Users,
+      value: `${stats.totalDonors}`,
+      label: 'Active Donors',
+      color: 'red'
     },
-    { 
-      icon: HeartPulse, 
-      value: `${stats.successfulDonations}`, 
-      label: 'Lives Saved', 
-      color: 'red' 
+    {
+      icon: HeartPulse,
+      value: `${stats.successfulDonations}`,
+      label: 'Lives Saved',
+      color: 'red'
     },
-    { 
-      icon: Building, 
-      value: `${stats.totalCenters}`, 
-      label: 'Blood Banks', 
-      color: 'red' 
+    {
+      icon: Building,
+      value: `${stats.totalCenters}`,
+      label: 'Blood Banks',
+      color: 'red'
     },
-    { 
-      icon: MapPin, 
-      value: `${stats.totalCities}+`, 
-      label: 'Cities Covered', 
-      color: 'red' 
+    {
+      icon: MapPin,
+      value: `${stats.totalCities}+`,
+      label: 'Cities Covered',
+      color: 'red'
     }
   ];
 

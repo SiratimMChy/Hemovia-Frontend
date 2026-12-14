@@ -1,18 +1,10 @@
-import { useState } from 'react';
-import { User, Heart, ArrowLeft, Edit3, CheckCircle, Mail, Copy, Check } from 'lucide-react';
+import { User, Heart, ArrowLeft, Edit3, CheckCircle, Mail } from 'lucide-react';
+import PosterDownloadControl from './PosterDownloadControl';
 
 const ViewRequestSidebar = ({ requestData, user, id, navigate, setShowDonateModal, checkDemoRestriction }) => {
-    const [copied, setCopied] = useState(false);
     const isOwner = user?.email && user?.email?.toLowerCase() === requestData.requesterEmail?.toLowerCase();
     const isPending = requestData.donation_status?.toLowerCase() === 'pending';
     const isInProgress = requestData.donation_status?.toLowerCase() === 'inprogress';
-
-    const handleCopyLink = () => {
-        navigator.clipboard?.writeText(window.location.href).then(() => {
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        });
-    };
 
     return (
         <>
@@ -69,13 +61,7 @@ const ViewRequestSidebar = ({ requestData, user, id, navigate, setShowDonateModa
                             </button>
                         )}
 
-                        <button
-                            onClick={handleCopyLink}
-                            className="btn btn-outline border-base-300 hover:bg-base-300 text-base-content w-full rounded-xl gap-2 font-semibold"
-                        >
-                            {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
-                            <span>{copied ? 'Link Copied!' : 'Copy Request Link'}</span>
-                        </button>
+                        {(isPending || isInProgress) && <PosterDownloadControl requestData={requestData} />}
 
                         <button
                             onClick={() => navigate(isOwner ? '/dashboard/myRequest' : -1)}

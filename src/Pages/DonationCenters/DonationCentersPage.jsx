@@ -11,7 +11,7 @@ import DonationCentersCta from './DonationCentersCta';
 const DonationCentersPage = () => {
   const [selectedDivision, setSelectedDivision] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState('All'); 
+  const [selectedFilter, setSelectedFilter] = useState('All');
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -59,9 +59,9 @@ const DonationCentersPage = () => {
   const filteredCenters = centers.filter(center => {
     const matchesDivision = selectedDivision === 'All' || center.division === selectedDivision;
     const matchesSearch = center.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         center.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         center.district.toLowerCase().includes(searchQuery.toLowerCase());
-    
+      center.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      center.district.toLowerCase().includes(searchQuery.toLowerCase());
+
     // Apply filter based on selected filter
     let matchesFilter = true;
     if (selectedFilter === 'Featured') {
@@ -69,7 +69,7 @@ const DonationCentersPage = () => {
     } else if (selectedFilter === '24/7') {
       matchesFilter = center.emergency && center.emergency.includes('24/7');
     }
-    
+
     return matchesDivision && matchesSearch && matchesFilter;
   });
 

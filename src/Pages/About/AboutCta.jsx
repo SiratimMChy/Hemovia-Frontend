@@ -10,7 +10,7 @@ const AboutCta = ({ stats }) => {
               Ready to Make a Difference?
             </h2>
             <p className="text-red-100 text-lg mb-8">
-              Join {stats.totalDonors} heroes who are already saving lives in Sylhet and across Bangladesh. 
+              Join {stats.totalDonors} heroes who are already saving lives in Sylhet and across Bangladesh.
               With {stats.pendingRequests} people currently waiting for blood, your donation can make the difference.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">

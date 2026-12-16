@@ -93,7 +93,7 @@ const RequestDesktopTable = ({
                                 <td className="border-2 border-base-300 px-4 py-3">
                                     <div className="flex gap-2">
                                         <Button
-                                            variant="accent"
+                                            variant="edit"
                                             size="sm"
                                             onClick={() => {
                                                 if (!checkDemoRestriction()) {

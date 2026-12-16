@@ -88,12 +88,12 @@ const VolunteerDashboard = () => {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-1 border-b border-base-300">
-        <div>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-base-content tracking-tight">
-            Welcome, <span className="text-red-600">{userData?.name || user?.displayName || 'Volunteer'}</span>!
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-2xl font-bold text-base-content break-words">
+            Welcome, <span className="text-red-600 font-extrabold">{userData?.name || user?.displayName || 'Volunteer'}</span>!
           </h1>
-          <p className="text-xs sm:text-sm text-base-content/60 mt-0.5">
+          <p className="text-xs sm:text-sm text-base-content/70 mt-0.5">
             Support the life-saving mission and oversee community contributions.
           </p>
         </div>

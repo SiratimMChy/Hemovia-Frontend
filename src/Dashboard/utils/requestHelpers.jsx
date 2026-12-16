@@ -18,14 +18,14 @@ export const getStatusIcon = (status) => {
 export const getStatusColor = (status) => {
     switch (status) {
         case 'pending':
-            return 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 border-yellow-200 dark:border-yellow-900/50';
+            return 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30';
         case 'inprogress':
-            return 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-200 dark:border-blue-900/50';
+            return 'bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30';
         case 'done':
-            return 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 border-green-200 dark:border-green-900/50';
+            return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30';
         case 'canceled':
-            return 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400 border-red-200 dark:border-red-900/50';
+            return 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30';
         default:
-            return 'bg-gray-100 dark:bg-gray-900/30 text-gray-800 dark:text-gray-400 border-gray-200 dark:border-gray-900/50';
+            return 'bg-slate-500/10 text-slate-700 dark:text-slate-400 border-slate-500/30';
     }
 };

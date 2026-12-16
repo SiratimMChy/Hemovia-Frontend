@@ -1,6 +1,6 @@
 import React from 'react';
 import { MdBloodtype } from 'react-icons/md';
-import { ShieldAlert, TrendingUp, Calendar, ShieldCheck } from 'lucide-react';
+import { Calendar, ShieldCheck } from 'lucide-react';
 
 const AdminAnalytics = ({ requestStats, totalRequests, totalUsers, userData }) => {
   const getPercent = (count) => (totalRequests > 0 ? Math.round((count / totalRequests) * 100) : 0);
@@ -16,7 +16,7 @@ const AdminAnalytics = ({ requestStats, totalRequests, totalUsers, userData }) =
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* Request Status Breakdown */}
-      <div className="bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
         <h3 className="text-sm sm:text-base font-bold text-base-content mb-4 flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
             <MdBloodtype size={15} />
@@ -48,39 +48,39 @@ const AdminAnalytics = ({ requestStats, totalRequests, totalUsers, userData }) =
       </div>
 
       {/* System Overview & Platform Health */}
-      <div className="bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between">
-        <h3 className="text-sm sm:text-base font-bold text-base-content mb-3 flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+      <div className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs flex flex-col justify-between min-w-0">
+        <h3 className="text-sm sm:text-base font-bold text-base-content mb-3 flex items-center gap-2 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
             <Calendar size={14} />
           </div>
-          <span>System & Health Overview</span>
+          <span className="break-words">System & Health Overview</span>
         </h3>
 
-        <div className="grid grid-cols-3 gap-2 text-center py-2">
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Donors</span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center py-2">
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Donors</span>
             <span className="text-lg sm:text-xl font-black text-base-content">{totalUsers || 0}</span>
           </div>
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Success</span>
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Success</span>
             <span className="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">
               {successRate}%
             </span>
           </div>
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Saved</span>
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 col-span-2 sm:col-span-1 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Saved</span>
             <span className="text-lg sm:text-xl font-black text-red-600 dark:text-red-400">
               {requestStats.done || 0}
             </span>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-base-300 flex items-center justify-between text-xs text-base-content/70">
-          <span className="flex items-center gap-1.5 font-medium">
-            <ShieldCheck size={14} className="text-emerald-500" />
-            System Administrator
+        <div className="pt-3 border-t border-base-300 flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/70">
+          <span className="flex items-center gap-1.5 font-medium min-w-0">
+            <ShieldCheck size={14} className="text-emerald-500 shrink-0" />
+            <span className="break-words">System Administrator</span>
           </span>
-          <span className="badge badge-sm bg-red-600 text-white font-bold">
+          <span className="badge badge-sm bg-red-600 text-white font-bold h-auto py-0.5 whitespace-nowrap shrink-0">
             {userData?.bloodGroup ? `${userData.bloodGroup} Admin` : 'Hemovia Admin'}
           </span>
         </div>

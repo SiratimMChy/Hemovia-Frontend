@@ -73,7 +73,7 @@ const MyRequestDesktopTable = ({
                                         <Eye className="w-4 h-4" />
                                     </Button>
                                     <Button
-                                        variant="accent"
+                                        variant="edit"
                                         size="sm"
                                         onClick={() => {
                                             if (!checkDemoRestriction()) {

@@ -54,9 +54,9 @@ const DonorDashboard = () => {
   return (
     <div className="w-full max-w-7xl mx-auto space-y-4 sm:space-y-6">
       {/* Focused Welcome Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs">
-        <div>
-          <h1 className="text-lg sm:text-2xl font-bold text-base-content">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-2xl font-bold text-base-content break-words">
             Welcome, <span className="text-red-600 font-extrabold">{userData?.name || user?.displayName || 'Donor'}</span>!
           </h1>
           <p className="text-xs sm:text-sm text-base-content/70 mt-0.5">

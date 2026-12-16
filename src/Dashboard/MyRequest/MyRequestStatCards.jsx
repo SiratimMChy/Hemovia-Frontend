@@ -12,8 +12,8 @@ const MyRequestStatCards = ({ totalRequests, myRequests }) => {
                 <p className="text-lg sm:text-xl font-bold text-base-content">{totalRequests}</p>
                 <p className="text-xs sm:text-sm text-base-content/70 font-semibold">Total Requests</p>
             </Card>
-            <Card className="text-center hover:border-yellow-200 dark:hover:border-yellow-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
+            <Card className="text-center hover:border-amber-200 dark:hover:border-amber-900/50 transition-all">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
                     <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 </div>
                 <p className="text-lg sm:text-xl font-bold text-base-content">
@@ -30,8 +30,8 @@ const MyRequestStatCards = ({ totalRequests, myRequests }) => {
                 </p>
                 <p className="text-xs sm:text-sm text-base-content/70 font-semibold">In Progress</p>
             </Card>
-            <Card className="text-center hover:border-green-200 dark:hover:border-green-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
+            <Card className="text-center hover:border-emerald-200 dark:hover:border-emerald-900/50 transition-all">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
                     <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 </div>
                 <p className="text-lg sm:text-xl font-bold text-base-content">

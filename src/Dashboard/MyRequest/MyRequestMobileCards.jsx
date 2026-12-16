@@ -86,7 +86,7 @@ const MyRequestMobileCards = ({
                             <span className="hidden sm:inline">View</span>
                         </Button>
                         <Button
-                            variant="accent"
+                            variant="edit"
                             size="sm"
                             onClick={() => {
                                 if (!checkDemoRestriction()) {

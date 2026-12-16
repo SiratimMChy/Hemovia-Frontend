@@ -15,7 +15,7 @@ const DonorAnalytics = ({ stats, completionRate, userData }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* Request Status Breakdown */}
-      <div className="bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
         <h3 className="text-sm sm:text-base font-bold text-base-content mb-4 flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
             <MdBloodtype size={15} />
@@ -47,35 +47,35 @@ const DonorAnalytics = ({ stats, completionRate, userData }) => {
       </div>
 
       {/* Quick Statistics Overview */}
-      <div className="bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col justify-between">
-        <h3 className="text-sm sm:text-base font-bold text-base-content mb-3 flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
+      <div className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs flex flex-col justify-between min-w-0">
+        <h3 className="text-sm sm:text-base font-bold text-base-content mb-3 flex items-center gap-2 min-w-0">
+          <div className="w-6 h-6 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
             <Calendar size={14} />
           </div>
-          <span>Quick Statistics</span>
+          <span className="break-words">Quick Statistics</span>
         </h3>
 
-        <div className="grid grid-cols-3 gap-2 text-center py-2">
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Total</span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center py-2">
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Total</span>
             <span className="text-lg sm:text-xl font-black text-base-content">{total}</span>
           </div>
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Success</span>
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Success</span>
             <span className="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">{completionRate}%</span>
           </div>
-          <div className="bg-base-100 p-2.5 sm:p-3 rounded-xl border border-base-300">
-            <span className="text-[10px] sm:text-[11px] text-base-content/60 block mb-0.5">Saved</span>
+          <div className="bg-base-100 p-2 sm:p-3 rounded-xl border border-base-300 col-span-2 sm:col-span-1 min-w-0">
+            <span className="text-[11px] text-base-content/60 block mb-0.5 break-words">Saved</span>
             <span className="text-lg sm:text-xl font-black text-red-600 dark:text-red-400">{stats.completedRequests}</span>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-base-300 flex items-center justify-between text-xs text-base-content/70">
-          <span className="flex items-center gap-1.5 font-medium">
-            <ShieldCheck size={14} className="text-emerald-500" />
-            Verified Donor
+        <div className="pt-3 border-t border-base-300 flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/70">
+          <span className="flex items-center gap-1.5 font-medium min-w-0">
+            <ShieldCheck size={14} className="text-emerald-500 shrink-0" />
+            <span className="break-words">Verified Donor</span>
           </span>
-          <span className="badge badge-sm badge-ghost font-bold text-red-600">
+          <span className="badge badge-sm bg-red-600 text-white font-bold h-auto py-0.5 whitespace-nowrap shrink-0">
             {userData?.bloodGroup || 'Blood Donor'}
           </span>
         </div>

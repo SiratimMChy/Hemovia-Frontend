@@ -45,7 +45,7 @@ const ViewRequestDetails = ({ requestData }) => {
                             <Building2 size={13} className="text-red-500 shrink-0" />
                             <span>Hospital / Medical Center</span>
                         </div>
-                        <p className="text-sm sm:text-base font-bold text-base-content truncate" title={requestData.hospitalName || 'Not specified'}>
+                        <p className="text-sm sm:text-base font-bold text-base-content break-words leading-relaxed">
                             {requestData.hospitalName || 'Not specified'}
                         </p>
                     </div>
@@ -55,7 +55,7 @@ const ViewRequestDetails = ({ requestData }) => {
                             <MapPin size={13} className="text-red-500 shrink-0" />
                             <span>Location / Address</span>
                         </div>
-                        <p className="text-sm font-medium text-base-content truncate" title={address || 'Not specified'}>
+                        <p className="text-sm font-medium text-base-content break-words leading-relaxed">
                             {address || 'Not specified'}
                         </p>
                     </div>
@@ -65,7 +65,7 @@ const ViewRequestDetails = ({ requestData }) => {
             {/* Card 2 (Row 2 Left): Donation Schedule & Notes */}
             <div className="bg-base-200 border border-base-300 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between lg:col-start-1 lg:col-span-2 lg:row-start-2">
                 <div className="flex items-center gap-2 mb-4 pb-3 border-b border-base-300">
-                    <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center">
                         <Calendar size={18} />
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-base-content">Donation Schedule & Notes</h3>
@@ -94,7 +94,7 @@ const ViewRequestDetails = ({ requestData }) => {
                                 <FileText size={13} className="text-amber-500 shrink-0" />
                                 <span>Additional Note</span>
                             </div>
-                            <p className="text-xs sm:text-sm text-base-content/80 leading-relaxed italic truncate" title={requestData.requestMessage}>
+                            <p className="text-xs sm:text-sm text-base-content/80 leading-relaxed italic break-words">
                                 "{requestData.requestMessage}"
                             </p>
                         </div>

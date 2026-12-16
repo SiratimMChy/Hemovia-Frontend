@@ -8,28 +8,28 @@ const DonorStatCards = ({ stats, completionRate }) => {
       value: stats.totalRequests,
       subtext: 'All time',
       icon: UserRoundPlus,
-      gradient: 'from-red-500 to-rose-600 shadow-red-500/25',
-    },
-    {
-      title: 'Pending',
-      value: stats.pendingRequests,
-      subtext: 'Awaiting donor',
-      icon: Clock,
-      gradient: 'from-amber-500 to-orange-500 shadow-amber-500/25',
+      gradient: 'from-red-500 to-red-600 shadow-red-500/20',
     },
     {
       title: 'Completed',
       value: stats.completedRequests,
       subtext: 'Donations done',
       icon: CheckCircle,
-      gradient: 'from-emerald-500 to-teal-600 shadow-emerald-500/25',
+      gradient: 'from-emerald-500 to-emerald-600 shadow-emerald-500/20',
+    },
+    {
+      title: 'Pending',
+      value: stats.pendingRequests,
+      subtext: 'Awaiting donor',
+      icon: Clock,
+      gradient: 'from-amber-500 to-amber-600 shadow-amber-500/20',
     },
     {
       title: 'Success Rate',
       value: `${completionRate}%`,
       subtext: 'Completion rate',
       icon: TrendingUp,
-      gradient: 'from-blue-500 to-indigo-600 shadow-blue-500/25',
+      gradient: 'from-blue-500 to-blue-600 shadow-blue-500/20',
     },
   ];
 
@@ -38,7 +38,7 @@ const DonorStatCards = ({ stats, completionRate }) => {
       {cards.map(({ title, value, subtext, icon: Icon, gradient }) => (
         <div
           key={title}
-          className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 lg:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+          className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 lg:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between min-w-0"
         >
           {/* Top Row: Colorful Icon */}
           <div className="flex items-center justify-between mb-2">

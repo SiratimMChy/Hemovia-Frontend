@@ -1,11 +1,13 @@
 import { Link } from 'react-router';
-import { LayoutDashboard } from 'lucide-react';
+import { LayoutDashboard, User, LogOut } from 'lucide-react';
 
 const NavbarUserMenu = ({ user, handleSignOut, getDashboardPath }) => {
+    const closeMenu = () => document.activeElement?.blur();
+
     if (!user) {
         return (
-            <Link 
-                to="/login" 
+            <Link
+                to="/login"
                 className="btn bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white border-none shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 rounded-lg font-bold px-6"
             >
                 Login
@@ -13,47 +15,72 @@ const NavbarUserMenu = ({ user, handleSignOut, getDashboardPath }) => {
         );
     }
 
+    const displayName = user?.displayName || user?.name || 'User';
+    const avatarSrc = user?.photoURL || user?.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=dc2626&color=fff&size=150`;
+    const handleImgError = (e) => {
+        e.target.onerror = null;
+        e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=dc2626&color=fff&size=150`;
+    };
+
     return (
         <div className="dropdown dropdown-end">
             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar hover:scale-110 transition-transform duration-200">
                 <div className="w-10 rounded-full ring-2 ring-red-500 ring-offset-base-100 ring-offset-2 hover:ring-4 transition-all duration-300">
-                    <img
-                        alt="User Avatar"
-                        src={user?.photoURL || user?.imageUrl || "https://via.placeholder.com/150"}
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(user?.displayName || user?.name || 'User') + "&background=dc2626&color=fff&size=150";
-                        }}
-                    />
+                    <img alt="User Avatar" src={avatarSrc} referrerPolicy="no-referrer" onError={handleImgError} />
                 </div>
             </div>
-            <ul
+
+            <div
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1000] mt-3 w-72 p-4 shadow-xl border border-base-300 dark:border-base-content/10">
-                <li className="menu-title px-0 py-2 mb-2">
-                    <div className="flex flex-col gap-1 w-full">
-                        <span className="text-base font-bold text-red-600 dark:text-red-400 truncate">{user?.displayName || user?.name || 'User'}</span>
-                        <span className="text-xs text-base-content/70 wrap-break-word leading-relaxed">{user?.email}</span>
+                className="dropdown-content bg-base-100 rounded-lg z-[1000] mt-3 w-64 max-w-[calc(100vw-1.5rem)] p-2 shadow-2xl border border-base-300"
+            >
+                <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-base-200/80 border border-base-300/60 mb-1.5 min-w-0">
+                    <img
+                        alt={displayName}
+                        src={avatarSrc}
+                        referrerPolicy="no-referrer"
+                        onError={handleImgError}
+                        className="w-9 h-9 rounded-full object-cover shrink-0 border border-red-500/30"
+                    />
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold text-base-content truncate leading-tight">{displayName}</p>
+                        <p className="text-xs text-base-content/60 truncate mt-0.5">{user?.email}</p>
                     </div>
-                </li>
-                <div className="divider my-1"></div>
-                <li>
-                    <Link to={getDashboardPath()} className="text-base-content hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 rounded-lg transition-colors duration-200 py-2.5 flex items-center gap-2">
-                        <LayoutDashboard size={18} className="shrink-0" />
-                        <span className="font-semibold">Dashboard</span>
+                </div>
+
+                <div className="flex flex-col gap-0.5">
+                    <Link
+                        to={getDashboardPath()}
+                        onClick={closeMenu}
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-base-content/85 hover:bg-base-200 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                    >
+                        <LayoutDashboard size={16} className="shrink-0" />
+                        <span>Dashboard</span>
                     </Link>
-                </li>
-                <div className="divider my-1"></div>
-                <li>
-                    <button onClick={handleSignOut} className="text-base-content hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 rounded-lg transition-colors duration-200 py-2.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        <span className="font-semibold">Logout</span>
-                    </button>
-                </li>
-            </ul>
+                    <Link
+                        to="/dashboard/profile"
+                        onClick={closeMenu}
+                        className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-base-content/85 hover:bg-base-200 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                    >
+                        <User size={16} className="shrink-0" />
+                        <span>My Profile</span>
+                    </Link>
+                </div>
+
+                <div className="border-t border-base-300 my-1.5"></div>
+
+                <button
+                    type="button"
+                    onClick={() => {
+                        closeMenu();
+                        handleSignOut();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                >
+                    <LogOut size={16} className="shrink-0" />
+                    <span>Logout</span>
+                </button>
+            </div>
         </div>
     );
 };

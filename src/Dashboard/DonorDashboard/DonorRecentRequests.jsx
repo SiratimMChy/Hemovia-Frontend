@@ -19,18 +19,18 @@ const DonorRecentRequests = ({ requests, loading }) => {
   };
 
   return (
-    <div className="bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+    <div className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-base-300">
-        <h3 className="font-bold text-sm sm:text-base text-base-content flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-base-300">
+        <h3 className="font-bold text-sm sm:text-base text-base-content flex items-center gap-2 min-w-0">
           <div className="w-6 h-6 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
             <UserRoundPlus size={14} />
           </div>
-          <span>Recent Donation Requests</span>
+          <span className="break-words">Recent Donation Requests</span>
         </h3>
         <Link
           to="/dashboard/myRequest"
-          className="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1 hover:underline"
+          className="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1 hover:underline shrink-0"
         >
           <span>View All</span>
           <ArrowUpRight size={13} />
@@ -92,26 +92,26 @@ const DonorRecentRequests = ({ requests, loading }) => {
           {/* Mobile Card View (< 768px) */}
           <div className="md:hidden space-y-2.5">
             {requests.map((request, index) => (
-              <div key={request._id} className="bg-base-100 border border-base-300 rounded-xl p-3 space-y-2 shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-base-content">
+              <div key={request._id} className="bg-base-100 border border-base-300 rounded-xl p-3 space-y-2 shadow-2xs min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-sm text-base-content break-words min-w-0">
                     #{index + 1} {request.recipientName}
                   </span>
-                  <span className="badge badge-sm bg-red-600 text-white font-bold">
+                  <span className="badge badge-sm bg-red-600 text-white font-bold shrink-0 whitespace-nowrap">
                     {request.bloodGroup}
                   </span>
                 </div>
-                <div className="text-xs text-base-content/70 space-y-0.5">
+                <div className="text-xs text-base-content/70 space-y-0.5 break-words">
                   <p><span className="font-medium text-base-content">Hospital:</span> {request.hospitalName}</p>
                   <p><span className="font-medium text-base-content">Date:</span> {request.donationDate}</p>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-base-300">
-                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border capitalize ${getStatusBadge(request.donation_status)}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-base-300">
+                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border capitalize whitespace-nowrap ${getStatusBadge(request.donation_status)}`}>
                     {request.donation_status}
                   </span>
                   <button
                     onClick={() => navigate(`/dashboard/view-request/${request._id}`)}
-                    className="btn btn-xs btn-outline border-base-300 text-xs"
+                    className="btn btn-xs btn-outline border-base-300 text-xs shrink-0"
                   >
                     <Eye size={12} />
                     <span>View</span>

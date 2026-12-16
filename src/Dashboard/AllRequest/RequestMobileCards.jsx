@@ -91,7 +91,7 @@ const RequestMobileCards = ({
                     {(role === 'admin' || role === 'demoadmin') && (
                         <div className="flex gap-2 pt-3 border-t border-base-300">
                             <Button
-                                variant="accent"
+                                variant="edit"
                                 size="sm"
                                 onClick={() => {
                                     if (!checkDemoRestriction()) {

@@ -192,7 +192,7 @@ const Profile = () => {
                                     key="btn-save"
                                     type="submit"
                                     disabled={uploading}
-                                    className="btn bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white border-0 rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto sm:min-w-[160px] h-10 sm:h-12 min-h-[2.5rem] sm:min-h-[3rem] py-2 sm:py-3 px-4 sm:px-6 text-sm sm:text-base font-bold"
+                                    className="btn bg-emerald-600 hover:bg-emerald-700 text-white border-0 rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto sm:min-w-[160px] h-10 sm:h-12 min-h-[2.5rem] sm:min-h-[3rem] py-2 sm:py-3 px-4 sm:px-6 text-sm sm:text-base font-bold"
                                 >
                                     {uploading ? (
                                         <>

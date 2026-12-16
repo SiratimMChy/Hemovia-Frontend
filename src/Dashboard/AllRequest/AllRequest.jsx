@@ -74,8 +74,8 @@ const AllRequest = () => {
             text: `Change status to ${newStatus}?`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#6b7280',
             confirmButtonText: 'Yes, change it!',
         }).then((result) => {
             if (result.isConfirmed) {
@@ -91,6 +91,7 @@ const AllRequest = () => {
                                 title: 'Updated!',
                                 text: 'Status has been updated.',
                                 icon: 'success',
+                                confirmButtonColor: '#dc2626',
                             });
                         }
                     })
@@ -98,8 +99,9 @@ const AllRequest = () => {
                         console.log(err);
                         Swal.fire({
                             title: 'Error!',
-                            text: 'Failed to update status.',
+                            text: 'Failed to update status. Please try again.',
                             icon: 'error',
+                            confirmButtonColor: '#dc2626',
                         });
                     });
             }
@@ -112,31 +114,37 @@ const AllRequest = () => {
         }
         Swal.fire({
             title: 'Are you sure?',
-            text: "You won't be able to revert this!",
+            text: "You won't be able to revert this donation request!",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#6b7280',
             confirmButtonText: 'Yes, delete it!',
         }).then((result) => {
             if (result.isConfirmed) {
                 axiosSecure
                     .delete(`/delete-request/${id}`)
                     .then((res) => {
-                        console.log(res.data);
                         if (res.data.deletedCount == 1) {
                             const remaining = myRequests.filter((listing) => listing._id !== id);
                             setMyRequests(remaining);
                             setTotalRequests((prev) => Math.max(0, prev - 1));
                             Swal.fire({
                                 title: 'Deleted!',
-                                text: 'Your file has been deleted.',
+                                text: 'The donation request has been deleted.',
                                 icon: 'success',
+                                confirmButtonColor: '#dc2626',
                             });
                         }
                     })
                     .catch((err) => {
                         console.log(err);
+                        Swal.fire({
+                            title: 'Error!',
+                            text: 'Failed to delete the request. Please try again.',
+                            icon: 'error',
+                            confirmButtonColor: '#dc2626',
+                        });
                     });
             }
         });

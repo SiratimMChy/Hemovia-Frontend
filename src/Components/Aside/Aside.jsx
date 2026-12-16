@@ -79,7 +79,7 @@ const Aside = () => {
   }, []);
 
   const navLinks = getNavLinks(role);
-  const activeClass = 'bg-red-500 hover:bg-red-600 text-white shadow-md';
+  const activeClass = 'bg-red-600 hover:bg-red-700 text-white shadow-md';
   const inactiveClass = 'text-base-content hover:bg-red-50 dark:hover:bg-base-300 hover:text-red-600';
 
   const handleNavClick = () => {
@@ -124,7 +124,7 @@ const Aside = () => {
             className={`flex items-center gap-2.5 ${isCollapsed ? 'justify-center' : ''}`}
             title="Go to Home"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-red-500 rounded-lg flex items-center justify-center shadow-md shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-red-600 rounded-lg flex items-center justify-center shadow-md shrink-0">
               <MdBloodtype className="text-white" size={18} />
             </div>
             {!isCollapsed && (

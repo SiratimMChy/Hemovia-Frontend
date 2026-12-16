@@ -35,7 +35,7 @@ const Button = ({
 
   return (
     <Component
-      className={`${getButtonStyle()} ${className} flex items-center justify-center gap-1.5 rounded-lg`}
+      className={`${getButtonStyle()} ${className} flex items-center justify-center gap-1.5 rounded-xl`}
       disabled={disabled || loading}
       {...props}
     >

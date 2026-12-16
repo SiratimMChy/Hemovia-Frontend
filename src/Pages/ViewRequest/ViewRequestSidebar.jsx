@@ -12,7 +12,7 @@ const ViewRequestSidebar = ({ requestData, user, id, navigate, setShowDonateModa
             <div className="bg-base-200 border border-base-300 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between h-full lg:col-start-3 lg:col-span-1 lg:row-start-1">
                 <div>
                     <div className="flex items-center gap-2 mb-4 pb-3 border-b border-base-300">
-                        <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center">
                             <User size={18} />
                         </div>
                         <h3 className="text-base sm:text-lg font-bold text-base-content">Posted By</h3>
@@ -54,7 +54,7 @@ const ViewRequestSidebar = ({ requestData, user, id, navigate, setShowDonateModa
                         {isOwner && (
                             <button
                                 onClick={() => !checkDemoRestriction() && navigate(`/dashboard/edit-request/${id}`)}
-                                className="btn bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white w-full border-0 rounded-xl shadow-md font-bold gap-2"
+                                className="btn bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 dark:from-slate-600 dark:to-slate-700 dark:hover:from-slate-500 dark:hover:to-slate-600 border border-transparent dark:border-slate-500/40 text-white w-full rounded-xl shadow-md hover:shadow-lg transition-all duration-200 font-semibold gap-2"
                             >
                                 <Edit3 size={16} />
                                 <span>Edit Request</span>

@@ -13,6 +13,14 @@ const AuthProvider = ({ children }) => {
     const [role, setRole] = useState(null);
     const [userStatus, setUserStatus] = useState(null);
     const [fetchedEmail, setFetchedEmail] = useState(null);
+    const [toastTheme, setToastTheme] = useState(() => localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+
+    useEffect(() => {
+        const sync = () => setToastTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        const observer = new MutationObserver(sync);
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        return () => observer.disconnect();
+    }, []);
 
     const createUser = (email, password) => {
         setLoading(true);
@@ -86,7 +94,7 @@ const AuthProvider = ({ children }) => {
     return (
         <AuthContext.Provider value={authInfo}>
             {children}
-            <ToastContainer />
+            <ToastContainer position="top-right" autoClose={3000} pauseOnHover theme={toastTheme} />
         </AuthContext.Provider>
     );
 };

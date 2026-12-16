@@ -70,26 +70,34 @@ const Navbar = () => {
         return '/dashboard';
     }
     
+    const closeDropdown = () => document.activeElement?.blur();
+
     return (
         <div className="navbar bg-base-100 shadow-sm border-b border-base-300 h-15 lg:px-30 mx-auto">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor"> 
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> 
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
                         </svg>
                     </div>
-                    <ul
-                        tabIndex="-1"
-                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1000] mt-3 w-64 max-w-[90vw] p-2 shadow-lg border border-base-300 space-y-1">
-                        <NavbarNavLinks user={user} isMobile={true} />
-                        <li className="block lg:hidden pt-2 border-t border-base-content/10 mt-2">
-                            <div className='flex items-center justify-between py-2'>
-                                <span className="font-semibold text-sm text-base-content">Theme</span>
+                    <div
+                        tabIndex={-1}
+                        className="dropdown-content bg-base-100 rounded-lg z-[1000] mt-3 w-64 max-w-[calc(100vw-1.5rem)] p-2.5 shadow-2xl border border-base-300"
+                    >
+                        <p className="px-3 pt-1 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-base-content/50">
+                            Navigation
+                        </p>
+                        <NavbarNavLinks user={user} isMobile={true} onLinkClick={closeDropdown} />
+                        <div className="mt-2 pt-2 border-t border-base-300">
+                            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-base-200/70">
+                                <span className="text-xs font-semibold text-base-content/80">
+                                    {isChecked ? 'Dark Mode' : 'Light Mode'}
+                                </span>
                                 <ThemeToggle isChecked={isChecked} handleThemeChange={handleThemeChange} />
                             </div>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
                 </div>
                 <Link to="/" className="flex items-center gap-2 select-none">
                     <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center shadow-md">

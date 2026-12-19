@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Hemovia is a blood donation management platform built for Bangladesh. It helps users find compatible donors by blood group, district, and upazila, track donation requests through every stage, and gives admins and volunteers the tools to coordinate the entire process from one place.**
+**Hemovia is a blood donation management platform built for Bangladesh. It helps users search blood donation requests by blood group, district, and upazila, download bilingual shareable emergency posters with signup QR codes, track requests through every stage, and gives admins and volunteers the tools to coordinate the entire process from one place.**
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7.0-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -36,7 +36,7 @@ During medical emergencies (surgeries, trauma care, chronic illnesses like thala
 ### The Solution
 Hemovia digitizes the entire donation pipeline:
 
-- **Geographic Matchmaking**: Instantly query donor pools by blood group, district, and upazila
+- **Geographic Matchmaking**: Instantly filter blood requests by blood group, district, and upazila
 - **Request Lifecycle Management**: Track requests through `pending` → `inprogress` → `done` / `canceled`
 - **Administrative Transparency**: Role-based dashboards keep user records, requests, and funding fully audited
 
@@ -44,16 +44,17 @@ Hemovia digitizes the entire donation pipeline:
 
 ## ✨ Key Features
 
-- **Role-Based Dashboards** - Separate dashboards for Donors, Volunteers, and Admins with purpose-built views
-- **Donation Request Management** - Full CRUD with four-stage lifecycle tracking (`pending` → `inprogress` → `done` / `canceled`)
-- **Live Donor Search** - Multi-field filtering by blood group, district, and upazila against the live database
-- **Stripe Fundraising** - Secure checkout with a public verified transaction ledger
+- **Role-Based Dashboards** - Separate dashboards for Donors, Volunteers, and Admins with unified palette and mobile card views
+- **Donation Request Management** - Full CRUD with blood group filter pills and four-stage lifecycle tracking (`pending` → `inprogress` → `done` / `canceled`)
+- **Bilingual Request Poster Generator** - Client-side `1080×1350` PNG poster export (`BN` / `EN`) with a scannable `/Signup` QR code powered by `qrcode` and HTML5 Canvas
+- **Live Request Search** - Multi-field filtering by blood group, district, and upazila with one-click filter reset
+- **Stripe Fundraising** - Secure checkout with dark/light mode support and a public verified transaction ledger
 - **Blood Donation Centers** - Directory of verified centers with hours, contact info, and ratings
 - **Blood Compatibility Guide** - Full blood type compatibility reference built into the platform
 - **Demo Mode** - One-click demo login (Donor / Admin) with all write operations safely blocked
-- **Contact Support** - EmailJS-powered contact form for direct messages to the support team
-- **Dark Mode** - Persistent light/dark theme toggle synced across all views
-- **Responsive Design** - Fully adaptive layout from mobile to large desktop screens
+- **Contact Support & Legal Pages** - EmailJS-powered contact form plus dedicated Privacy Policy, Terms of Service, and Error pages
+- **Dark Mode & Dynamic Titles** - Persistent light/dark theme toggle synced across views and toasts, with route-based document titles
+- **Responsive Design** - Adaptive layout tested down to compact `320px` / `375px` mobile screens with card views instead of horizontal scrolling tables
 
 ---
 
@@ -63,8 +64,8 @@ To test the platform without registering, use the one-click demo login on the lo
 
 | Role | Email | Password | Permissions |
 |---|---|---|---|
-| **Donor** | `donor@hemovia.com` | `Demo@123` | Donor Dashboard, request creation, profile views |
-| **Admin** | `admin@hemovia.com` | `Demo@123` | Admin Dashboard, user management, request moderation |
+| **Donor** | `donor@hemovia.com` | `Donor@123` | Donor Dashboard, request creation, profile views |
+| **Admin** | `admin@hemovia.com` | `Admin@123` | Admin Dashboard, user management, request moderation |
 
 > **Note:** Demo mode is read-only. Create, edit, and delete actions are safely blocked to protect existing data.
 
@@ -81,7 +82,7 @@ To test the platform without registering, use the one-click demo login on the lo
 | **Payments** | Stripe API |
 | **Email** | EmailJS SDK |
 | **Image Hosting** | ImgBB API |
-| **UI Libraries** | Lucide React, React Icons, SweetAlert2, React-Toastify |
+| **UI & Media Libraries** | Lucide React, React Icons, SweetAlert2, React-Toastify, qrcode (HTML5 Canvas) |
 
 ---
 
@@ -118,6 +119,11 @@ VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
 
 # ImgBB
 VITE_IMGBB_API_KEY=your_imgbb_api_key
+
+# Backend API
+VITE_API_URL=https://your-backend-api-url
+# Optional local override:
+# VITE_LOCALHOST_URL=http://localhost:3000
 ```
 
 Start the dev server:

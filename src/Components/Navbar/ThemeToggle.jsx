@@ -2,10 +2,9 @@ const ThemeToggle = ({ isChecked, handleThemeChange }) => {
     return (
         <label className="swap swap-rotate cursor-pointer hover:scale-110 transition-transform duration-200 text-base-content relative">
             {/* this hidden checkbox controls the state */}
-            <input 
-                type="checkbox" 
-                className="theme-controller opacity-0 absolute" 
-                value="synthwave"
+            <input
+                type="checkbox"
+                className="opacity-0 absolute"
                 checked={isChecked}
                 onChange={handleThemeChange}
             />

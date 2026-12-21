@@ -1,7 +1,5 @@
-import { Link } from 'react-router';
-import { Card, Button } from '../../Components/UI';
-import { FaTint, FaRegEye, FaHospital, FaMapMarkerAlt, FaCalendarAlt, FaPhone } from 'react-icons/fa';
-import { Eye, Edit, Trash2 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
+import { Building2, MapPin, Calendar, Phone, Eye, Edit3, Trash2 } from 'lucide-react';
 
 const MyRequestMobileCards = ({
     myRequests,
@@ -10,105 +8,84 @@ const MyRequestMobileCards = ({
     handleDelete,
     checkDemoRestriction,
     getStatusColor,
-    getStatusIcon
+    getStatusIcon,
 }) => {
+    const navigate = useNavigate();
+
     return (
-        <div className="lg:hidden space-y-4">
+        <div className="lg:hidden space-y-3">
             {myRequests.map((request, index) => (
-                <Card key={request._id} interactive className="hover:border-red-200 dark:hover:border-red-900/50 transition-all">
-                    <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-2">
-                            <span className="bg-base-300 text-base-content px-3 py-1 rounded-full text-sm font-bold">
+                <div
+                    key={request._id}
+                    className="bg-base-200 border border-base-300 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-xs min-w-0"
+                >
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-base-300">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-xs font-bold text-base-content/50 shrink-0">
                                 #{(currentPage - 1) * page + (index + 1)}
                             </span>
-                            <div className="flex items-center gap-2 bg-red-100 dark:bg-red-900/30 px-3 py-1 rounded-full">
-                                <FaTint className="w-3 h-3 text-red-600 dark:text-red-400" />
-                                <span className="text-red-600 dark:text-red-400 font-bold text-sm">
-                                    {request.bloodGroup}
-                                </span>
-                            </div>
+                            <span className="badge badge-sm bg-red-600 text-white font-bold shrink-0">
+                                {request.bloodGroup}
+                            </span>
                         </div>
-                        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold ${getStatusColor(request.donation_status)}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold capitalize whitespace-nowrap ${getStatusColor(request.donation_status)}`}>
                             {getStatusIcon(request.donation_status)}
-                            <span className="capitalize">{request.donation_status}</span>
-                        </div>
+                            <span>{request.donation_status}</span>
+                        </span>
                     </div>
 
-                    <div className="space-y-3 mb-4">
-                        <div className="flex items-start gap-3">
-                            <FaRegEye className="w-4 h-4 text-base-content/60 mt-1 shrink-0" />
-                            <div>
-                                <p className="text-xs text-base-content/60 font-semibold">Recipient Name</p>
-                                <p className="font-bold text-base-content">{request.recipientName}</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <FaHospital className="w-4 h-4 text-base-content/60 mt-1 shrink-0" />
-                            <div>
-                                <p className="text-xs text-base-content/60 font-semibold">Hospital</p>
-                                <p className="font-semibold text-base-content">{request.hospitalName}</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-3">
-                            <FaMapMarkerAlt className="w-4 h-4 text-base-content/60 mt-1 shrink-0" />
-                            <div>
-                                <p className="text-xs text-base-content/60 font-semibold">Location</p>
-                                <p className="font-semibold text-base-content text-sm">{request.fullAddress}</p>
-                            </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="flex items-start gap-3">
-                                <FaCalendarAlt className="w-4 h-4 text-base-content/60 mt-1 shrink-0" />
-                                <div>
-                                    <p className="text-xs text-base-content/60 font-semibold">Date</p>
-                                    <p className="font-semibold text-base-content text-sm">{request.donationDate}</p>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-3">
-                                <FaPhone className="w-4 h-4 text-base-content/60 mt-1 shrink-0" />
-                                <div>
-                                    <p className="text-xs text-base-content/60 font-semibold">Mobile</p>
-                                    <p className="font-semibold text-base-content text-sm">{request.mobile}</p>
-                                </div>
+                    <div className="space-y-2 min-w-0">
+                        <p className="text-sm font-bold text-base-content break-words leading-snug">
+                            {request.recipientName}
+                        </p>
+                        <div className="space-y-1.5 text-xs text-base-content/75">
+                            <p className="flex items-start gap-2 min-w-0">
+                                <Building2 size={14} className="text-red-500 mt-0.5 shrink-0" />
+                                <span className="break-words min-w-0">{request.hospitalName}</span>
+                            </p>
+                            <p className="flex items-start gap-2 min-w-0">
+                                <MapPin size={14} className="text-red-500 mt-0.5 shrink-0" />
+                                <span className="break-words min-w-0">{request.fullAddress}</span>
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
+                                <p className="flex items-center gap-2 min-w-0">
+                                    <Calendar size={14} className="text-red-500 shrink-0" />
+                                    <span className="break-words min-w-0">{request.donationDate}</span>
+                                </p>
+                                <p className="flex items-center gap-2 min-w-0">
+                                    <Phone size={14} className="text-red-500 shrink-0" />
+                                    <span className="break-words min-w-0">{request.mobile}</span>
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="flex gap-2 pt-4 border-t border-base-300">
-                        <Button
-                            as={Link}
+                    <div className="flex flex-wrap gap-2 pt-2.5 border-t border-base-300">
+                        <Link
                             to={`/dashboard/view-request/${request._id}`}
-                            variant="success"
-                            size="sm"
-                            className="flex-1"
+                            className="btn btn-sm btn-outline border-base-300 hover:bg-base-300 text-base-content rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px]"
                         >
-                            <Eye className="w-4 h-4" />
-                            <span className="hidden sm:inline">View</span>
-                        </Button>
-                        <Button
-                            variant="edit"
-                            size="sm"
-                            onClick={() => {
-                                if (!checkDemoRestriction()) {
-                                    window.location.href = `/dashboard/edit-request/${request._id}`;
-                                }
-                            }}
-                            className="flex-1"
+                            <Eye size={13} />
+                            <span>View</span>
+                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => !checkDemoRestriction() && navigate(`/dashboard/edit-request/${request._id}`, { state: { from: '/dashboard/myRequest' } })}
+                            className="btn btn-sm bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 dark:from-slate-600 dark:to-slate-700 border-0 text-white rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px]"
                         >
-                            <Edit className="w-4 h-4" />
-                            <span className="hidden sm:inline">Edit</span>
-                        </Button>
-                        <Button
-                            variant="primary"
-                            size="sm"
+                            <Edit3 size={13} />
+                            <span>Edit</span>
+                        </button>
+                        <button
+                            type="button"
                             onClick={() => handleDelete(request._id)}
-                            className="flex-1"
+                            className="btn btn-sm bg-red-500/10 hover:bg-red-600 text-red-600 hover:text-white border border-red-500/20 rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px] transition-colors"
                         >
-                            <Trash2 className="w-4 h-4" />
-                            <span className="hidden sm:inline">Delete</span>
-                        </Button>
+                            <Trash2 size={13} />
+                            <span>Delete</span>
+                        </button>
                     </div>
-                </Card>
+                </div>
             ))}
         </div>
     );

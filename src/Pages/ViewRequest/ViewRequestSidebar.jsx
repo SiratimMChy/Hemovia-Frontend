@@ -53,7 +53,7 @@ const ViewRequestSidebar = ({ requestData, user, id, navigate, setShowDonateModa
 
                         {isOwner && (
                             <button
-                                onClick={() => !checkDemoRestriction() && navigate(`/dashboard/edit-request/${id}`)}
+                                onClick={() => !checkDemoRestriction() && navigate(`/dashboard/edit-request/${id}`, { state: { from: window.location.pathname } })}
                                 className="btn bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 dark:from-slate-600 dark:to-slate-700 dark:hover:from-slate-500 dark:hover:to-slate-600 border border-transparent dark:border-slate-500/40 text-white w-full rounded-xl shadow-md hover:shadow-lg transition-all duration-200 font-semibold gap-2"
                             >
                                 <Edit3 size={16} />

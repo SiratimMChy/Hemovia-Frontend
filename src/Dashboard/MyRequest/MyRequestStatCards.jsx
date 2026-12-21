@@ -1,44 +1,56 @@
-import { Card } from '../../Components/UI';
-import { UserRoundPlus, AlertCircle, Clock, CheckCircle } from 'lucide-react';
-import { LAYOUT, SPACING } from '../../styles/designSystem';
+import { UserRoundPlus, CheckCircle, AlertCircle, Clock } from 'lucide-react';
 
 const MyRequestStatCards = ({ totalRequests, myRequests }) => {
+    const cards = [
+        {
+            title: 'Total Requests',
+            value: totalRequests,
+            subtext: 'All matching',
+            icon: <UserRoundPlus size={15} className="text-white sm:w-4 sm:h-4" />,
+            gradient: 'from-red-500 to-red-600 shadow-red-500/20',
+        },
+        {
+            title: 'Completed',
+            value: myRequests.filter((r) => r.donation_status === 'done').length,
+            subtext: 'On this page',
+            icon: <CheckCircle size={15} className="text-white sm:w-4 sm:h-4" />,
+            gradient: 'from-emerald-500 to-emerald-600 shadow-emerald-500/20',
+        },
+        {
+            title: 'Pending',
+            value: myRequests.filter((r) => r.donation_status === 'pending').length,
+            subtext: 'On this page',
+            icon: <AlertCircle size={15} className="text-white sm:w-4 sm:h-4" />,
+            gradient: 'from-amber-500 to-amber-600 shadow-amber-500/20',
+        },
+        {
+            title: 'In Progress',
+            value: myRequests.filter((r) => r.donation_status === 'inprogress').length,
+            subtext: 'On this page',
+            icon: <Clock size={15} className="text-white sm:w-4 sm:h-4" />,
+            gradient: 'from-blue-500 to-blue-600 shadow-blue-500/20',
+        },
+    ];
+
     return (
-        <div className={`${LAYOUT.grid.stats} ${SPACING.marginMd}`}>
-            <Card className="text-center hover:border-red-200 dark:hover:border-red-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
-                    <UserRoundPlus className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {cards.map(({ title, value, subtext, icon, gradient }) => (
+                <div
+                    key={title}
+                    className="bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-4 lg:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between min-w-0"
+                >
+                    <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br ${gradient} text-white flex items-center justify-center shrink-0 shadow-sm mb-2`}>
+                        {icon}
+                    </div>
+                    <div className="text-xl sm:text-2xl lg:text-3xl font-black text-base-content leading-tight">
+                        {value}
+                    </div>
+                    <div className="mt-1">
+                        <p className="text-xs sm:text-sm font-bold text-base-content leading-tight">{title}</p>
+                        <p className="text-[10px] sm:text-xs text-base-content/50 mt-0.5 leading-tight">{subtext}</p>
+                    </div>
                 </div>
-                <p className="text-lg sm:text-xl font-bold text-base-content">{totalRequests}</p>
-                <p className="text-xs sm:text-sm text-base-content/70 font-semibold">Total Requests</p>
-            </Card>
-            <Card className="text-center hover:border-amber-200 dark:hover:border-amber-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
-                    <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </div>
-                <p className="text-lg sm:text-xl font-bold text-base-content">
-                    {myRequests.filter(r => r.donation_status === 'pending').length}
-                </p>
-                <p className="text-xs sm:text-sm text-base-content/70 font-semibold">Pending</p>
-            </Card>
-            <Card className="text-center hover:border-blue-200 dark:hover:border-blue-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
-                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </div>
-                <p className="text-lg sm:text-xl font-bold text-base-content">
-                    {myRequests.filter(r => r.donation_status === 'inprogress').length}
-                </p>
-                <p className="text-xs sm:text-sm text-base-content/70 font-semibold">In Progress</p>
-            </Card>
-            <Card className="text-center hover:border-emerald-200 dark:hover:border-emerald-900/50 transition-all">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-lg">
-                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </div>
-                <p className="text-lg sm:text-xl font-bold text-base-content">
-                    {myRequests.filter(r => r.donation_status === 'done').length}
-                </p>
-                <p className="text-xs sm:text-sm text-base-content/70 font-semibold">Completed</p>
-            </Card>
+            ))}
         </div>
     );
 };

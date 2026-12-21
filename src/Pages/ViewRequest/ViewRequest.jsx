@@ -27,7 +27,7 @@ const ViewRequest = () => {
             .then(res => setRequestData(res.data))
             .catch(err => {
                 console.error(err);
-                Swal.fire('Error', 'Failed to load request data', 'error');
+                Swal.fire({ title: 'Error', text: 'Failed to load request data', icon: 'error', confirmButtonColor: '#dc2626' });
             })
             .finally(() => setLoading(false));
     }, [id, axiosSecure]);
@@ -51,7 +51,7 @@ const ViewRequest = () => {
             setRequestData(res.data);
         } catch (error) {
             console.error(error);
-            Swal.fire('Error', 'Failed to confirm donation', 'error');
+            Swal.fire({ title: 'Error', text: 'Failed to confirm donation', icon: 'error', confirmButtonColor: '#dc2626' });
         }
     };
 

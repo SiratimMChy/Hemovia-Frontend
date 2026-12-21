@@ -2,7 +2,7 @@ import { Droplet } from 'lucide-react';
 import { useContext, useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../Provider/AuthProvider';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import axios from 'axios';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import { useDemoRestriction } from '../../Hooks/useDemoRestriction';
@@ -12,6 +12,7 @@ const EditRequest = () => {
     const { user } = useContext(AuthContext);
     const { id } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
     const [upazilas, setUpazilas] = useState([]);
     const [districts, setDistricts] = useState([]);
     const [district, setDistrict] = useState('');
@@ -46,6 +47,9 @@ const EditRequest = () => {
         ? upazilas.filter(u => u.district_id === selectedDistrictObj.id)
         : [];
 
+    const fallbackPath = userRole === 'admin' ? '/dashboard/allRequest' : '/dashboard/myRequest';
+    const returnPath = location.state?.from || fallbackPath;
+
     // Load request and check if user owns it or is an admin
     useEffect(() => {
         if (!id || !user?.email || !userRole) return;
@@ -59,9 +63,10 @@ const EditRequest = () => {
                     Swal.fire({
                         title: "Unauthorized",
                         text: "You are not authorized to edit this request",
-                        icon: "error"
+                        icon: "error",
+                        confirmButtonColor: "#dc2626"
                     }).then(() => {
-                        navigate('/dashboard/myRequest');
+                        navigate(returnPath);
                     });
                     return;
                 }
@@ -74,10 +79,11 @@ const EditRequest = () => {
                 Swal.fire({
                     title: "Error",
                     text: "Failed to load request data",
-                    icon: "error"
+                    icon: "error",
+                    confirmButtonColor: "#dc2626"
                 });
             });
-    }, [id, user, userRole, axiosSecure, navigate]);
+    }, [id, user, userRole, axiosSecure, navigate, returnPath]);
 
     // Save updated info and go back to requests list
     const handleUpdateRequest = (e) => {
@@ -108,16 +114,18 @@ const EditRequest = () => {
             .then(() => {
                 Swal.fire({
                     title: "Successfully Updated",
-                    icon: "success"
+                    icon: "success",
+                    confirmButtonColor: "#dc2626"
                 });
-                navigate('/dashboard/myRequest');
+                navigate(returnPath);
             })
             .catch(err => {
                 console.log(err);
                 Swal.fire({
                     title: "Error",
                     text: "Failed to update request",
-                    icon: "error"
+                    icon: "error",
+                    confirmButtonColor: "#dc2626"
                 });
             });
     };
@@ -148,7 +156,7 @@ const EditRequest = () => {
                     districts={districts}
                     filteredUpazilas={filteredUpazilas}
                     handleUpdateRequest={handleUpdateRequest}
-                    onCancel={() => navigate('/dashboard/myRequest')}
+                    onCancel={() => navigate(returnPath)}
                 />
             </div>
         </div>

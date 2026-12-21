@@ -1,49 +1,58 @@
 import { Link } from 'react-router';
-import { FaFilter, FaPlus } from 'react-icons/fa';
-import { Button } from '../../Components/UI';
-import { TYPOGRAPHY } from '../../styles/designSystem';
+import { Plus } from 'lucide-react';
+
+const FILTERS = [
+    { value: 'all', label: 'All' },
+    { value: 'pending', label: 'Pending' },
+    { value: 'inprogress', label: 'In Progress' },
+    { value: 'done', label: 'Completed' },
+    { value: 'canceled', label: 'Canceled' },
+];
 
 const MyRequestHeader = ({ statusFilter, onStatusFilterChange, showingCount, totalCount }) => {
     return (
-        <div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <div>
-                    <h1 className={`${TYPOGRAPHY.heading.h2} mb-2`}>
-                        My Donation Requests
+        <div className="space-y-3 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-base-200 border border-base-300 rounded-2xl p-3 sm:p-5 shadow-xs min-w-0">
+                <div className="min-w-0">
+                    <h1 className="text-lg sm:text-2xl font-bold text-base-content break-words">
+                        My Donation <span className="text-red-600 font-extrabold">Requests</span>
                     </h1>
-                    <p className={TYPOGRAPHY.body.default}>
-                        Manage and track your blood donation requests
+                    <p className="text-xs sm:text-sm text-base-content/70 mt-0.5">
+                        Manage, edit, and track all blood requests you created.
                     </p>
                 </div>
-                <Button
-                    as={Link}
+                <Link
                     to="/dashboard/addRequest"
-                    variant="primary"
-                    className="w-full sm:w-auto flex items-center gap-2"
+                    className="btn btn-sm bg-red-600 hover:bg-red-700 text-white border-none rounded-xl text-xs font-semibold gap-1.5 shadow-xs shrink-0 self-start sm:self-center"
                 >
-                    <FaPlus className="w-4 h-4" />
-                    <span>Add New Request</span>
-                </Button>
+                    <Plus size={15} />
+                    <span>New Request</span>
+                </Link>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                <div className="flex items-center gap-3">
-                    <FaFilter className="text-base-content/60" />
-                    <select
-                        value={statusFilter}
-                        onChange={(e) => onStatusFilterChange(e.target.value)}
-                        className="select select-bordered bg-base-200 text-base-content border-base-300 focus:border-red-500 w-full sm:w-auto"
-                    >
-                        <option value="all">All Status</option>
-                        <option value="pending">Pending</option>
-                        <option value="inprogress">In Progress</option>
-                        <option value="done">Completed</option>
-                        <option value="canceled">Canceled</option>
-                    </select>
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {FILTERS.map(({ value, label }) => {
+                        const active = statusFilter === value;
+                        return (
+                            <button
+                                key={value}
+                                type="button"
+                                onClick={() => onStatusFilterChange(value)}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
+                                    active
+                                        ? 'bg-red-600 text-white border-red-600 shadow-xs'
+                                        : 'bg-base-200 text-base-content/75 border-base-300 hover:border-red-300 hover:text-red-600'
+                                }`}
+                            >
+                                {label}
+                            </button>
+                        );
+                    })}
                 </div>
-                <div className="text-sm text-base-content/70">
+                <span className="text-xs font-semibold text-base-content/60">
                     Showing {showingCount} of {totalCount} requests
-                </div>
+                </span>
             </div>
         </div>
     );

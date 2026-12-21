@@ -66,18 +66,7 @@ export const useDemoRestriction = () => {
         text: message.text,
         icon: message.icon,
         confirmButtonText: message.confirmButtonText,
-        confirmButtonColor: "#dc2626",
-        customClass: {
-          popup: 'swal2-popup-demo',
-          title: 'swal2-title-demo',
-          content: 'swal2-content-demo'
-        },
-        showClass: {
-          popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-          popup: 'animate__animated animate__fadeOutUp'
-        }
+        confirmButtonColor: "#dc2626"
       });
 
       return true; // Stop demo user from making changes

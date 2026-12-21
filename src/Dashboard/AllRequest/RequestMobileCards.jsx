@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import { FaEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 import { Card, Button } from '../../Components/UI';
@@ -11,6 +12,7 @@ const RequestMobileCards = ({
     handleDelete,
     checkDemoRestriction
 }) => {
+    const navigate = useNavigate();
     return (
         <div className="lg:hidden space-y-4">
             {requests.map((request, index) => (
@@ -95,7 +97,7 @@ const RequestMobileCards = ({
                                 size="sm"
                                 onClick={() => {
                                     if (!checkDemoRestriction()) {
-                                        window.location.href = `/dashboard/edit-request/${request._id}`;
+                                        navigate(`/dashboard/edit-request/${request._id}`, { state: { from: '/dashboard/allRequest' } });
                                     }
                                 }}
                                 className="flex-1"

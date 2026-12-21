@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router';
 import { FaEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 import { Button } from '../../Components/UI';
@@ -11,6 +12,7 @@ const RequestDesktopTable = ({
     handleDelete,
     checkDemoRestriction
 }) => {
+    const navigate = useNavigate();
     return (
         <div className="hidden lg:block overflow-x-auto">
             <table className="table table-xs lg:table-auto w-full bg-base-200 border-2 border-base-300 rounded-lg shadow-lg">
@@ -97,7 +99,7 @@ const RequestDesktopTable = ({
                                             size="sm"
                                             onClick={() => {
                                                 if (!checkDemoRestriction()) {
-                                                    window.location.href = `/dashboard/edit-request/${request._id}`;
+                                                    navigate(`/dashboard/edit-request/${request._id}`, { state: { from: '/dashboard/allRequest' } });
                                                 }
                                             }}
                                         >

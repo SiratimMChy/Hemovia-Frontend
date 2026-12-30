@@ -13,6 +13,8 @@ const AuthProvider = ({ children }) => {
     const [role, setRole] = useState(null);
     const [userStatus, setUserStatus] = useState(null);
     const [fetchedEmail, setFetchedEmail] = useState(null);
+    const [roleError, setRoleError] = useState(false);
+    const [retryCount, setRetryCount] = useState(0);
     const [toastTheme, setToastTheme] = useState(() => localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 
     useEffect(() => {
@@ -50,6 +52,7 @@ const AuthProvider = ({ children }) => {
                 setUserStatus(null);
                 setFetchedEmail(null);
             }
+            setRoleError(false);
             setUser(currentUser);
             setLoading(false);
         });
@@ -59,9 +62,10 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         if (!user?.email) return;
         let isActive = true;
-        axios.get(`${import.meta.env.VITE_LOCALHOST_URL || import.meta.env.VITE_API_URL}/users/role/${user.email}`)
+        axios.get(`${import.meta.env.VITE_LOCALHOST_URL || import.meta.env.VITE_API_URL}/users/role/${user.email}`, { timeout: 15000 })
             .then(res => {
                 if (!isActive) return;
+                setRoleError(false);
                 if (res.data?.status === 'blocked') {
                     setRole(null);
                     setUserStatus('blocked');
@@ -77,18 +81,26 @@ const AuthProvider = ({ children }) => {
                 console.log(err);
                 setRole(null);
                 setUserStatus(null);
+                setRoleError(true);
             })
             .finally(() => {
                 if (isActive) setFetchedEmail(user.email);
             });
         return () => { isActive = false; };
-    }, [user?.email]);
+    }, [user?.email, retryCount]);
+
+    const retryRoleFetch = () => {
+        if (!user?.email) return;
+        setRoleError(false);
+        setFetchedEmail(null);
+        setRetryCount(prev => prev + 1);
+    };
 
     const roleLoading = Boolean(user?.email && fetchedEmail !== user.email);
 
     const authInfo = {
         user, loading, createUser, signIn, logOut, googleSignIn,
-        role, roleLoading, userStatus, setUser
+        role, roleLoading, roleError, userStatus, retryRoleFetch, setUser
     };
 
     return (

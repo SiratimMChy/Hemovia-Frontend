@@ -6,6 +6,7 @@ const EditRequestForm = ({
     setUpazila,
     districts,
     filteredUpazilas,
+    submitting,
     handleUpdateRequest,
     onCancel
 }) => {
@@ -175,6 +176,19 @@ const EditRequestForm = ({
                 ></textarea>
             </div>
 
+            {requestData.donation_status === 'canceled' && (
+                <div>
+                    <label className="block text-sm font-medium text-base-content mb-1">Cancellation Reason (Optional)</label>
+                    <input
+                        type="text"
+                        name='cancelReason'
+                        defaultValue={requestData.cancelReason || ''}
+                        placeholder="e.g. Found donor externally"
+                        className="input w-full rounded-lg border border-base-300 bg-base-100 text-base-content px-3 sm:px-4 py-2 focus:ring-2 focus:ring-red-500 text-sm"
+                    />
+                </div>
+            )}
+
             {/* Action Buttons */}
             <div className="pt-2 sm:pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <button
@@ -186,9 +200,10 @@ const EditRequestForm = ({
                 </button>
                 <button
                     type="submit"
-                    className="w-full rounded-lg bg-red-600 py-2.5 sm:py-3 text-white font-semibold text-sm sm:text-base hover:bg-red-700 transition duration-200"
+                    disabled={submitting}
+                    className="w-full rounded-lg bg-red-600 py-2.5 sm:py-3 text-white font-semibold text-sm sm:text-base hover:bg-red-700 transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                    Update Request
+                    {submitting ? 'Updating...' : 'Update Request'}
                 </button>
             </div>
         </form>

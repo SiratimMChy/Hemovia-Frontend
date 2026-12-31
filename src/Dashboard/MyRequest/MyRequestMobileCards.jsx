@@ -1,10 +1,11 @@
 import { Link, useNavigate } from 'react-router';
-import { Building2, MapPin, Calendar, Phone, Eye, Edit3, Trash2 } from 'lucide-react';
+import { Building2, MapPin, Calendar, Phone, Eye, Edit3, Trash2, Check, XCircle } from 'lucide-react';
 
 const MyRequestMobileCards = ({
     myRequests,
     currentPage,
     page,
+    handleStatusChange,
     handleDelete,
     checkDemoRestriction,
     getStatusColor,
@@ -57,10 +58,35 @@ const MyRequestMobileCards = ({
                                     <span className="break-words min-w-0">{request.mobile}</span>
                                 </p>
                             </div>
+                            {request.donation_status === 'canceled' && request.cancelReason && (
+                                <p className="text-[11px] text-base-content/60 pt-0.5 break-words">
+                                    <span className="font-semibold text-base-content/80">Cancel Reason:</span> {request.cancelReason}
+                                </p>
+                            )}
                         </div>
                     </div>
 
                     <div className="flex flex-wrap gap-2 pt-2.5 border-t border-base-300">
+                        {request.donation_status === 'inprogress' && (
+                            <button
+                                type="button"
+                                onClick={() => handleStatusChange(request._id, 'done')}
+                                className="btn btn-sm bg-emerald-500/10 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-500/20 rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px] transition-colors"
+                            >
+                                <Check size={13} />
+                                <span>Done</span>
+                            </button>
+                        )}
+                        {(request.donation_status === 'pending' || request.donation_status === 'inprogress') && (
+                            <button
+                                type="button"
+                                onClick={() => handleStatusChange(request._id, 'canceled')}
+                                className="btn btn-sm bg-amber-500/10 hover:bg-amber-600 text-amber-600 hover:text-white border border-amber-500/20 rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px] transition-colors"
+                            >
+                                <XCircle size={13} />
+                                <span>Cancel</span>
+                            </button>
+                        )}
                         <Link
                             to={`/dashboard/view-request/${request._id}`}
                             className="btn btn-sm btn-outline border-base-300 hover:bg-base-300 text-base-content rounded-xl flex-1 gap-1.5 text-xs font-semibold min-w-[76px]"

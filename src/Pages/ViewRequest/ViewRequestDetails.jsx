@@ -100,6 +100,18 @@ const ViewRequestDetails = ({ requestData }) => {
                         </div>
                     )}
                 </div>
+
+                {requestData.donation_status === 'canceled' && requestData.cancelReason && (
+                    <div className="mt-3.5 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl min-w-0">
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1">
+                            <FileText size={13} className="shrink-0" />
+                            <span>Cancellation Reason</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-base-content/80 leading-relaxed break-words">
+                            {requestData.cancelReason}
+                        </p>
+                    </div>
+                )}
             </div>
         </>
     );

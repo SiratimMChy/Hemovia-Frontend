@@ -33,6 +33,8 @@ const Donate = () => {
             .then(res => {
                 if (res.data?.url) {
                     window.location.href = res.data.url;
+                } else {
+                    setIsSubmitting(false);
                 }
             })
             .catch(err => {

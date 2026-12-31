@@ -4,6 +4,7 @@ const DonateConfirmModal = ({
     showDonateModal,
     setShowDonateModal,
     user,
+    confirming,
     handleConfirmDonate
 }) => {
     if (!showDonateModal) return null;
@@ -54,11 +55,12 @@ const DonateConfirmModal = ({
                         </button>
                         <button
                             type="button"
+                            disabled={confirming}
                             onClick={handleConfirmDonate}
-                            className="btn bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white flex-1 border-0 rounded-xl shadow-md font-bold gap-1.5"
+                            className="btn bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white flex-1 border-0 rounded-xl shadow-md font-bold gap-1.5 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             <Heart size={15} className="fill-white" />
-                            <span>Confirm</span>
+                            <span>{confirming ? 'Confirming...' : 'Confirm'}</span>
                         </button>
                     </div>
                 </div>

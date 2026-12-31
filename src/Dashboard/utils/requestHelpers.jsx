@@ -1,4 +1,36 @@
 import { Clock, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import Swal from 'sweetalert2';
+
+export const updateRequestStatus = (axiosSecure, id, newStatus, onUpdated) => {
+    const isCancel = newStatus === 'canceled';
+    Swal.fire({
+        title: isCancel ? 'Cancel this request?' : 'Are you sure?',
+        text: isCancel ? 'You can add an optional reason below.' : `Change status to ${newStatus}?`,
+        icon: isCancel ? 'warning' : 'question',
+        ...(isCancel && { input: 'text', inputPlaceholder: 'Optional reason (e.g. Found donor externally)' }),
+        showCancelButton: true,
+        confirmButtonColor: '#dc2626',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: isCancel ? 'Yes, cancel it!' : 'Yes, change it!',
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+        const updateData = {
+            donation_status: newStatus,
+            cancelReason: isCancel ? result.value?.trim() || '' : ''
+        };
+        axiosSecure.put(`/requests/${id}`, updateData)
+            .then((res) => {
+                if (res.data.modifiedCount > 0) {
+                    onUpdated(updateData);
+                    Swal.fire({ title: 'Updated!', text: 'Status has been updated.', icon: 'success', confirmButtonColor: '#dc2626' });
+                }
+            })
+            .catch((err) => {
+                console.log(err);
+                Swal.fire({ title: 'Error!', text: 'Failed to update status. Please try again.', icon: 'error', confirmButtonColor: '#dc2626' });
+            });
+    });
+};
 
 export const getStatusIcon = (status) => {
     switch (status) {

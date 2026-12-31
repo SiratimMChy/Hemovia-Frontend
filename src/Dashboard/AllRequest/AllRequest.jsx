@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { AuthContext } from '../../Provider/AuthProvider';
 import SkeletonLoader from '../../Components/SkeletonLoader/SkeletonLoader';
 import { useDemoRestriction } from '../../Hooks/useDemoRestriction';
+import { updateRequestStatus } from '../utils/requestHelpers';
 import RequestHeader from './RequestHeader';
 import RequestDesktopTable from './RequestDesktopTable';
 import RequestMobileCards from './RequestMobileCards';
@@ -69,42 +70,8 @@ const AllRequest = () => {
         if (checkDemoRestriction()) {
             return;
         }
-        Swal.fire({
-            title: 'Are you sure?',
-            text: `Change status to ${newStatus}?`,
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#dc2626',
-            cancelButtonColor: '#6b7280',
-            confirmButtonText: 'Yes, change it!',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                axiosSecure
-                    .put(`/requests/${id}`, { donation_status: newStatus })
-                    .then((res) => {
-                        if (res.data.modifiedCount > 0) {
-                            const updatedRequests = myRequests.map((req) =>
-                                req._id === id ? { ...req, donation_status: newStatus } : req
-                            );
-                            setMyRequests(updatedRequests);
-                            Swal.fire({
-                                title: 'Updated!',
-                                text: 'Status has been updated.',
-                                icon: 'success',
-                                confirmButtonColor: '#dc2626',
-                            });
-                        }
-                    })
-                    .catch((err) => {
-                        console.log(err);
-                        Swal.fire({
-                            title: 'Error!',
-                            text: 'Failed to update status. Please try again.',
-                            icon: 'error',
-                            confirmButtonColor: '#dc2626',
-                        });
-                    });
-            }
+        updateRequestStatus(axiosSecure, id, newStatus, (updateData) => {
+            setMyRequests((prev) => prev.map((req) => (req._id === id ? { ...req, ...updateData } : req)));
         });
     };
 

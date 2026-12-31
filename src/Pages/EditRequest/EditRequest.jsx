@@ -19,6 +19,7 @@ const EditRequest = () => {
     const [upazila, setUpazila] = useState('');
     const [requestData, setRequestData] = useState(null);
     const [userRole, setUserRole] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
     const { checkDemoRestriction } = useDemoRestriction();
     const axiosSecure = useAxiosSecure();
 
@@ -91,6 +92,9 @@ const EditRequest = () => {
         if (checkDemoRestriction()) {
             return;
         }
+        if (submitting) {
+            return;
+        }
         const form = e.target;
 
         const updatedData = {
@@ -109,7 +113,11 @@ const EditRequest = () => {
             donation_status: requestData.donation_status,
             createdAt: requestData.createdAt
         };
+        if (form.cancelReason) {
+            updatedData.cancelReason = form.cancelReason.value.trim();
+        }
 
+        setSubmitting(true);
         axiosSecure.put(`/requests/${id}`, updatedData)
             .then(() => {
                 Swal.fire({
@@ -127,6 +135,9 @@ const EditRequest = () => {
                     icon: "error",
                     confirmButtonColor: "#dc2626"
                 });
+            })
+            .finally(() => {
+                setSubmitting(false);
             });
     };
 
@@ -155,6 +166,7 @@ const EditRequest = () => {
                     setUpazila={setUpazila}
                     districts={districts}
                     filteredUpazilas={filteredUpazilas}
+                    submitting={submitting}
                     handleUpdateRequest={handleUpdateRequest}
                     onCancel={() => navigate(returnPath)}
                 />

@@ -5,6 +5,8 @@ import auth from '../Firebase/firebase.config';
 import { toast, ToastContainer } from 'react-toastify';
 import axios from 'axios';
 
+const MAX_ROLE_RETRIES = 3;
+
 export const AuthContext = createContext(null);
 
 const AuthProvider = ({ children }) => {
@@ -53,6 +55,7 @@ const AuthProvider = ({ children }) => {
                 setFetchedEmail(null);
             }
             setRoleError(false);
+            setRetryCount(0);
             setUser(currentUser);
             setLoading(false);
         });
@@ -90,17 +93,18 @@ const AuthProvider = ({ children }) => {
     }, [user?.email, retryCount]);
 
     const retryRoleFetch = () => {
-        if (!user?.email) return;
+        if (!user?.email || retryCount >= MAX_ROLE_RETRIES) return;
         setRoleError(false);
         setFetchedEmail(null);
         setRetryCount(prev => prev + 1);
     };
 
     const roleLoading = Boolean(user?.email && fetchedEmail !== user.email);
+    const canRetryRole = retryCount < MAX_ROLE_RETRIES;
 
     const authInfo = {
         user, loading, createUser, signIn, logOut, googleSignIn,
-        role, roleLoading, roleError, userStatus, retryRoleFetch, setUser
+        role, roleLoading, roleError, userStatus, canRetryRole, retryRoleFetch, setUser
     };
 
     return (

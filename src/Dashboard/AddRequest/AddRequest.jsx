@@ -15,6 +15,7 @@ const AddRequest = () => {
     const [districts, setDistricts] = useState([]);
     const [district, setDistrict] = useState('');
     const [upazila, setUpazila] = useState('');
+    const [loading, setLoading] = useState(false);
     const { checkDemoRestriction } = useDemoRestriction();
     const axiosSecure = useAxiosSecure();
 
@@ -40,20 +41,23 @@ const AddRequest = () => {
         if (checkDemoRestriction()) {
             return;
         }
+        if (loading) {
+            return;
+        }
 
         const form = e.target;
-        const requesterName = form.requesterName.value;
-        const requesterEmail = form.requesterEmail.value;
-        const recipientName = form.recipientName.value;
+        const requesterName = form.requesterName.value.trim();
+        const requesterEmail = form.requesterEmail.value.trim();
+        const recipientName = form.recipientName.value.trim();
         const recipientDistrict = form.recipientDistrict.value;
         const recipientUpazila = form.recipientUpazila.value;
-        const hospitalName = form.hospitalName.value;
-        const fullAddress = form.fullAddress.value;
+        const hospitalName = form.hospitalName.value.trim();
+        const fullAddress = form.fullAddress.value.trim();
         const bloodGroup = form.bloodGroup.value;
         const donationDate = form.donationDate.value;
         const donationTime = form.donationTime.value;
-        const requestMessage = form.requestMessage.value;
-        const mobile = form.mobile.value;
+        const requestMessage = form.requestMessage.value.trim();
+        const mobile = form.mobile.value.trim();
 
         const formData = {
             requesterName,
@@ -71,6 +75,7 @@ const AddRequest = () => {
             donation_status: 'pending'
         };
 
+        setLoading(true);
         axiosSecure.post('/requests', formData)
             .then(res => {
                 if (res.data.insertedId) {
@@ -80,7 +85,14 @@ const AddRequest = () => {
             })
             .catch(err => {
                 console.log(err);
-                toast.error('Failed to create donation request. Please try again.');
+                if (err.response?.status === 409) {
+                    toast.error(err.response.data?.message || 'You already have a pending request with these details. Please check My Requests.');
+                } else {
+                    toast.error('Failed to create donation request. Please try again.');
+                }
+            })
+            .finally(() => {
+                setLoading(false);
             });
     };
 
@@ -107,6 +119,7 @@ const AddRequest = () => {
                     setUpazila={setUpazila}
                     districts={districts}
                     filteredUpazilas={filteredUpazilas}
+                    loading={loading}
                     onSubmit={handleRequest}
                 />
             </div>

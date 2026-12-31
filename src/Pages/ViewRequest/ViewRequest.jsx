@@ -17,6 +17,7 @@ const ViewRequest = () => {
     const [requestData, setRequestData] = useState(null);
     const [showDonateModal, setShowDonateModal] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [confirming, setConfirming] = useState(false);
     const { checkDemoRestriction } = useDemoRestriction();
     const axiosSecure = useAxiosSecure();
 
@@ -33,7 +34,8 @@ const ViewRequest = () => {
     }, [id, axiosSecure]);
 
     const handleConfirmDonate = async () => {
-        if (checkDemoRestriction()) return;
+        if (checkDemoRestriction() || confirming) return;
+        setConfirming(true);
         try {
             await axiosSecure.put(`/requests/${id}`, {
                 donation_status: 'inprogress',
@@ -52,6 +54,8 @@ const ViewRequest = () => {
         } catch (error) {
             console.error(error);
             Swal.fire({ title: 'Error', text: 'Failed to confirm donation', icon: 'error', confirmButtonColor: '#dc2626' });
+        } finally {
+            setConfirming(false);
         }
     };
 
@@ -132,6 +136,7 @@ const ViewRequest = () => {
                     showDonateModal={showDonateModal}
                     setShowDonateModal={setShowDonateModal}
                     user={user}
+                    confirming={confirming}
                     handleConfirmDonate={handleConfirmDonate}
                 />
             </div>

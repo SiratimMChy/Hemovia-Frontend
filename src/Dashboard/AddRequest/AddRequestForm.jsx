@@ -6,6 +6,7 @@ const AddRequestForm = ({
     setUpazila,
     districts,
     filteredUpazilas,
+    loading,
     onSubmit
 }) => {
     return (
@@ -177,9 +178,10 @@ const AddRequestForm = ({
             <div className="pt-2 sm:pt-4">
                 <button
                     type="submit"
-                    className="w-full rounded-lg bg-red-600 py-2.5 sm:py-3 text-white font-semibold text-sm sm:text-base hover:bg-red-700 transition duration-200"
+                    disabled={loading}
+                    className="w-full rounded-lg bg-red-600 py-2.5 sm:py-3 text-white font-semibold text-sm sm:text-base hover:bg-red-700 transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                    Request Blood Donation
+                    {loading ? 'Submitting Request...' : 'Request Blood Donation'}
                 </button>
             </div>
         </form>

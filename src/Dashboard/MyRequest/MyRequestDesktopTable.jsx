@@ -1,10 +1,11 @@
 import { Link, useNavigate } from 'react-router';
-import { Eye, Edit3, Trash2 } from 'lucide-react';
+import { Eye, Edit3, Trash2, Check, XCircle } from 'lucide-react';
 
 const MyRequestDesktopTable = ({
     myRequests,
     currentPage,
     page,
+    handleStatusChange,
     handleDelete,
     checkDemoRestriction,
     getStatusColor,
@@ -54,9 +55,32 @@ const MyRequestDesktopTable = ({
                                         {getStatusIcon(request.donation_status)}
                                         <span>{request.donation_status}</span>
                                     </span>
+                                    {request.donation_status === 'canceled' && request.cancelReason && (
+                                        <p className="text-[11px] text-base-content/55 mt-1 max-w-[180px] break-words">Reason: {request.cancelReason}</p>
+                                    )}
                                 </td>
                                 <td className="py-3 px-4">
                                     <div className="flex items-center justify-end gap-1.5">
+                                        {request.donation_status === 'inprogress' && (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleStatusChange(request._id, 'done')}
+                                                className="btn btn-xs btn-square bg-emerald-500/10 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-500/20 rounded-lg transition-colors"
+                                                title="Mark as Done"
+                                            >
+                                                <Check size={13} />
+                                            </button>
+                                        )}
+                                        {(request.donation_status === 'pending' || request.donation_status === 'inprogress') && (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleStatusChange(request._id, 'canceled')}
+                                                className="btn btn-xs btn-square bg-amber-500/10 hover:bg-amber-600 text-amber-600 hover:text-white border border-amber-500/20 rounded-lg transition-colors"
+                                                title="Cancel Request"
+                                            >
+                                                <XCircle size={13} />
+                                            </button>
+                                        )}
                                         <Link
                                             to={`/dashboard/view-request/${request._id}`}
                                             className="btn btn-xs btn-square btn-ghost border border-base-300 text-base-content/75 hover:text-base-content hover:bg-base-200 rounded-lg"

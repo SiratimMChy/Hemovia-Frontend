@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 import { useDemoRestriction } from '../../Hooks/useDemoRestriction';
-import { getStatusIcon, getStatusColor } from '../utils/requestHelpers';
+import { getStatusIcon, getStatusColor, updateRequestStatus } from '../utils/requestHelpers';
 import MyRequestHeader from './MyRequestHeader';
 import MyRequestStatCards from './MyRequestStatCards';
 import MyRequestEmptyState from './MyRequestEmptyState';
@@ -50,6 +50,13 @@ const MyRequest = () => {
         setCurrentPage(nextPage);
     };
 
+    const handleStatusChange = (id, newStatus) => {
+        if (checkDemoRestriction()) return;
+        updateRequestStatus(axiosSecure, id, newStatus, (updateData) => {
+            setMyRequests((prev) => prev.map((item) => (item._id === id ? { ...item, ...updateData } : item)));
+        });
+    };
+
     const handleDelete = (id) => {
         if (checkDemoRestriction()) return;
         Swal.fire({
@@ -60,7 +67,6 @@ const MyRequest = () => {
             confirmButtonColor: '#dc2626',
             cancelButtonColor: '#6b7280',
             confirmButtonText: 'Yes, delete it!',
-            cancelButtonText: 'Cancel',
         }).then((result) => {
             if (!result.isConfirmed) return;
             axiosSecure.delete(`/delete-request/${id}`)
@@ -108,6 +114,7 @@ const MyRequest = () => {
                         myRequests={myRequests}
                         currentPage={currentPage}
                         page={page}
+                        handleStatusChange={handleStatusChange}
                         handleDelete={handleDelete}
                         checkDemoRestriction={checkDemoRestriction}
                         getStatusColor={getStatusColor}
@@ -117,6 +124,7 @@ const MyRequest = () => {
                         myRequests={myRequests}
                         currentPage={currentPage}
                         page={page}
+                        handleStatusChange={handleStatusChange}
                         handleDelete={handleDelete}
                         checkDemoRestriction={checkDemoRestriction}
                         getStatusColor={getStatusColor}

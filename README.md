@@ -1,8 +1,8 @@
-# 🩸 Hemovia - Blood Donation Management Platform
+# Hemovia - Blood Donation Management Platform
 
 <div align="center">
 
-**Hemovia is a blood donation management platform built for Bangladesh. It helps users search blood donation requests by blood group, district, and upazila, download bilingual shareable emergency posters with signup QR codes, track requests through every stage, and gives admins and volunteers the tools to coordinate the entire process from one place.**
+**Hemovia is a blood donation management platform built for Bangladesh. It helps users search blood donation requests by blood group, district, and upazila, download bilingual shareable emergency posters with signup QR codes, track requests from posting to completion, and coordinate donor, volunteer, and admin workflows in one place.**
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=flat&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7.0-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -24,54 +24,54 @@
 
 ---
 
-## 🧠 Real-World Problem & Solution
+## Real-World Problem & Solution
 
 ### The Problem
-During medical emergencies (surgeries, trauma care, chronic illnesses like thalassemia), finding compatible blood donors is a critical and time-sensitive bottleneck. Traditional sourcing methods suffer from:
+During surgeries, trauma emergencies, or ongoing treatments like thalassemia, finding a compatible donor quickly is often difficult. Informal social posts usually create three common bottlenecks:
 
-1. **Inefficient Sourcing** - No location-based filtering means requests reach donors who are too far away
-2. **Coordination Overhead** - No request tracking leads to duplicate signups or unanswered calls
-3. **Transparency Issues** - No consolidated ledger for donations, volunteer roles, or charity funding
+1. **Scattered Location Matching** - Requests often miss nearby donors because they cannot be filtered cleanly by blood group, district, and upazila.
+2. **Unclear Status Tracking** - Without clear status states, donors do not know whether a request is still open, already accepted, completed, or canceled.
+3. **Lack of Coordination** - Requesters, volunteers, and admins have no shared dashboard to track active calls, manage users, or view donation funding.
 
 ### The Solution
-Hemovia digitizes the entire donation pipeline:
+Hemovia brings the full workflow into one structured web application:
 
-- **Geographic Matchmaking**: Instantly filter blood requests by blood group, district, and upazila
-- **Request Lifecycle Management**: Track requests through `pending` → `inprogress` → `done` / `canceled`
-- **Administrative Transparency**: Role-based dashboards keep user records, requests, and funding fully audited
-
----
-
-## ✨ Key Features
-
-- **Role-Based Dashboards** - Separate dashboards for Donors, Volunteers, and Admins with unified palette and mobile card views
-- **Donation Request Management** - Full CRUD with blood group filter pills and four-stage lifecycle tracking (`pending` → `inprogress` → `done` / `canceled`)
-- **Bilingual Request Poster Generator** - Client-side `1080×1350` PNG poster export (`BN` / `EN`) with a scannable `/Signup` QR code powered by `qrcode` and HTML5 Canvas
-- **Live Request Search** - Multi-field filtering by blood group, district, and upazila with one-click filter reset
-- **Stripe Fundraising** - Secure checkout with dark/light mode support and a public verified transaction ledger
-- **Blood Donation Centers** - Directory of verified centers with hours, contact info, and ratings
-- **Blood Compatibility Guide** - Full blood type compatibility reference built into the platform
-- **Demo Mode** - One-click demo login (Donor / Admin) with all write operations safely blocked
-- **Contact Support & Legal Pages** - EmailJS-powered contact form plus dedicated Privacy Policy, Terms of Service, and Error pages
-- **Dark Mode & Dynamic Titles** - Persistent light/dark theme toggle synced across views and toasts, with route-based document titles
-- **Responsive Design** - Adaptive layout tested down to compact `320px` / `375px` mobile screens with card views instead of horizontal scrolling tables
+- **Location-Based Filtering**: Search and browse open blood requests by blood group, district, and upazila.
+- **Full Request Lifecycle**: Track every call from `pending` to `inprogress`, then `done` or `canceled` (with an optional cancellation note).
+- **Role-Based Coordination**: Give donors, volunteers, and admins tailored dashboards with clear access boundaries and responsive mobile cards.
 
 ---
 
-## 🧪 Demo Accounts
+## Key Features
 
-To test the platform without registering, use the one-click demo login on the login page or enter these credentials:
+- **Role-Based Dashboards** - Separate views for Donors, Volunteers, and Admins with consistent metrics and responsive mobile cards.
+- **Donation Request Lifecycle** - Full CRUD with duplicate `pending` prevention, donor confirmation (`pending` to `inprogress`), requester `Done`/`Cancel` controls on `MyRequest`, optional cancellation reasons, and submit locks across forms.
+- **Resilient Auth & Cold-Start Guards** - Delayed role fetches wait on a loading spinner via `roleLoading`, while failed role fetches time out after 15 seconds and show a `Retry` / `Home` fallback capped at 3 manual attempts instead of redirecting unexpectedly.
+- **Bilingual Poster Generator** - Client-side `1080x1350` PNG poster export (`BN` / `EN`) with a scannable `/Signup` QR code generated via HTML5 Canvas and `qrcode`.
+- **Live Request Search** - Filter requests by blood group, district, and upazila with one-click filter reset.
+- **Stripe Fundraising** - Secure hosted checkout and a verified donor payment ledger.
+- **Blood Donation Centers & Compatibility Guide** - Searchable center directory and an interactive blood type compatibility reference.
+- **Demo Mode** - One-click demo accounts (Donor / Admin) with all write actions safely blocked.
+- **Support & Legal Pages** - EmailJS contact form alongside dedicated Privacy Policy, Terms of Service, and fallback error views.
+- **Theme Sync & Dynamic Titles** - Light/dark mode saved in `localStorage` and synced across layouts, SweetAlert2 modals, and React-Toastify notifications, with route-specific document titles.
+- **Mobile-First Layout** - Tested down to `320px` and `375px` viewports, replacing horizontal-scrolling dashboard tables with mobile card views.
+
+---
+
+## Demo Accounts
+
+To explore the dashboard without registering, use the Demo Login option on the login page or sign in with:
 
 | Role | Email | Password | Permissions |
 |---|---|---|---|
-| **Donor** | `donor@hemovia.com` | `Donor@123` | Donor Dashboard, request creation, profile views |
-| **Admin** | `admin@hemovia.com` | `Admin@123` | Admin Dashboard, user management, request moderation |
+| **Donor** | `donor@hemovia.com` | `Donor@123` | Donor Dashboard, request views, demo write protection |
+| **Admin** | `admin@hemovia.com` | `Admin@123` | Admin Dashboard, user directory, request overview |
 
-> **Note:** Demo mode is read-only. Create, edit, and delete actions are safely blocked to protect existing data.
+> **Note:** Demo accounts are read-only. Create, update, and delete actions are blocked in the UI so sample data stays intact.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
@@ -86,7 +86,7 @@ To test the platform without registering, use the one-click demo login on the lo
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -101,7 +101,7 @@ cd Hemovia-Frontend
 npm install
 ```
 
-Create a `.env.local` in the root:
+Create a `.env.local` file in the project root:
 
 ```env
 # Firebase
@@ -123,10 +123,10 @@ VITE_IMGBB_API_KEY=your_imgbb_api_key
 # Backend API
 VITE_API_URL=https://your-backend-api-url
 # Optional local override:
-# VITE_LOCALHOST_URL=http://localhost:3000
+# VITE_LOCALHOST_URL=http://localhost:5000
 ```
 
-Start the dev server:
+Start the development server:
 
 ```bash
 npm run dev
@@ -136,35 +136,35 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 🌐 Deployment (Vercel)
+## Deployment (Vercel)
 
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com) and import your repository
-3. Set the **Framework Preset** to `Vite`
-4. Add all environment variables from `.env.local` under **Settings → Environment Variables**
-5. Click **Deploy**
+1. Push your repository to GitHub.
+2. Import the repository at [vercel.com](https://vercel.com).
+3. Set **Framework Preset** to `Vite`.
+4. Add the environment variables from `.env.local` under **Settings -> Environment Variables**.
+5. Click **Deploy**.
 
-> SPA routing rewrites are pre-configured in `vercel.json`. Every push to `main` triggers an automatic redeployment.
-
----
-
-## 📐 Architecture
-
-For detailed technical documentation covering software architecture, component hierarchy, project structure, auth flow, and database schema, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+> SPA routing rewrites are configured in `vercel.json`. Every push to `main` triggers an automatic deployment.
 
 ---
 
-## 📄 License
+## Architecture
 
-This project is protected under the [License & Usage Guidelines](LICENSE).
+For detailed technical documentation covering the system diagram, folder structure, auth/retry lifecycle, and database schemas, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
-- Please ask for permission from **Siratim Mustakim Chowdhury** before hosting or deploying this project.
-- If permitted, always credit the author and link back to this repository.
+---
+
+## License
+
+This project is covered under the [License & Usage Guidelines](LICENSE).
+
+- Ask permission from **Siratim Mustakim Chowdhury** before hosting or deploying this project.
+- Always credit the author and link back to this repository if permitted.
 - Do not modify, rebrand, or extract parts without prior approval.
 
-For permission requests, message the author on [LinkedIn](https://www.linkedin.com/in/siratim-mustakim-chowdhury/) or check the [LICENSE](LICENSE) file.
+For permission requests, reach out on [LinkedIn](https://www.linkedin.com/in/siratim-mustakim-chowdhury/) or review the [LICENSE](LICENSE) file.
 
-*Copyright © 2026 Siratim Mustakim Chowdhury. All rights reserved.*
+*Copyright (c) 2026 Siratim Mustakim Chowdhury. All rights reserved.*
 
 <div align="center">
 
